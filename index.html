@@ -456,37 +456,76 @@
             </div>
 
             <div class="grid md:grid-cols-2 gap-6">
-                <!-- OPCIÓN 1: 1 JUGADOR (ONLINE DESDE CASA O CONTRA LA MÁQUINA) -->
+                <!-- OPCIÓN 1: PERFIL ESCOLAR CON PIN DE 4 CIFRAS (PARA GUARDAR LOGROS Y PUNTOS SIEMPRE) -->
                 <div class="glass-panel rounded-3xl p-6 sm:p-7 relative overflow-hidden flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-3">
-                            <span class="bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">1 Jugador</span>
-                            <span class="text-2xl">🌐🤖</span>
+                            <span class="bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Perfil Escolar • 1 Jugador</span>
+                            <span class="text-2xl">🔐🏅</span>
                         </div>
-                        <h3 class="font-cyber text-lg sm:text-xl font-black text-white mb-1">Online o Contra la Máquina</h3>
-                        <p class="text-xs text-slate-300 mb-4">Entra con tu nombre para jugar online con un compañero (1 tablero) o entrenar contra <strong>La Profe PerdIA</strong> y sumar puntos.</p>
+                        <h3 class="font-cyber text-lg sm:text-xl font-black text-white mb-1">Mi Cuenta del Club</h3>
+                        <p class="text-xs text-slate-300 mb-3">Usa siempre el mismo usuario y PIN para conservar tus medallas y puntos en cualquier dispositivo.</p>
 
-                        <form onsubmit="handleLogin(event)" class="space-y-3.5">
+                        <!-- Selector pestaña: Entrar con mi usuario vs Crear usuario nuevo -->
+                        <div class="grid grid-cols-2 gap-1.5 bg-slate-950/90 p-1 rounded-xl border border-cyan-500/30 text-xs font-bold mb-3.5">
+                            <button type="button" onclick="setAuthTab('login')" id="auth-tab-login" class="py-1.5 px-2 rounded-lg bg-cyan-500 text-slate-950 transition cursor-pointer">
+                                🔑 Ya tengo perfil
+                            </button>
+                            <button type="button" onclick="setAuthTab('register')" id="auth-tab-register" class="py-1.5 px-2 rounded-lg text-slate-300 hover:text-white transition cursor-pointer">
+                                ✨ Crear perfil nuevo
+                            </button>
+                        </div>
+
+                        <!-- FORMULARIO A: ENTRAR CON PERFIL EXISTENTE -->
+                        <form id="form-existing-login" onsubmit="handleExistingUserLogin(event)" class="space-y-3">
                             <div>
-                                <label class="block text-xs font-bold uppercase tracking-wider text-cyan-300 mb-1">Tu Nombre o Apodo</label>
-                                <input type="text" id="input-name" required maxlength="18" placeholder="Ej. Sofía M."
-                                    class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-cyan-500/40 text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none text-base font-semibold">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold uppercase tracking-wider text-cyan-300 mb-1">Tu Curso</label>
-                                <select id="input-grade" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-cyan-500/40 text-white focus:border-cyan-400 focus:outline-none text-base font-semibold">
-                                    <option value="1º Primaria">1º Primaria</option>
-                                    <option value="2º Primaria">2º Primaria</option>
-                                    <option value="3º Primaria" selected>3º Primaria</option>
-                                    <option value="4º Primaria">4º Primaria</option>
-                                    <option value="5º Primaria">5º Primaria</option>
-                                    <option value="6º Primaria">6º Primaria</option>
-                                    <option value="Profe">Profe / Invitado</option>
+                                <label class="block text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-1">Selecciona tu Usuario</label>
+                                <select id="existing-user-select" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-cyan-500/40 text-white focus:border-cyan-400 focus:outline-none text-sm font-semibold">
+                                    <option value="">Cargando usuarios del colegio...</option>
                                 </select>
                             </div>
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-1">Tu PIN Secreto (4 números)</label>
+                                <input type="password" id="login-pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="••••"
+                                    class="w-full px-4 py-2 rounded-xl bg-slate-900/90 border border-cyan-500/40 text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none text-center tracking-[0.6em] text-lg font-cyber font-bold">
+                            </div>
+                            <div id="login-error-msg" class="hidden text-xs text-pink-300 bg-pink-950/70 border border-pink-500/40 rounded-lg px-3 py-1.5 text-center font-bold"></div>
                             <button type="submit"
-                                class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-cyber font-black py-3.5 rounded-xl text-sm sm:text-base shadow-[0_0_20px_rgba(0,240,255,0.35)] transition active:scale-95 cursor-pointer tracking-wider mt-2">
-                                ENTRAR AL VESTÍBULO ⚡
+                                class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-cyber font-black py-3 rounded-xl text-sm sm:text-base shadow-[0_0_20px_rgba(0,240,255,0.35)] transition active:scale-95 cursor-pointer tracking-wider">
+                                ENTRAR CON MI PERFIL ⚡
+                            </button>
+                        </form>
+
+                        <!-- FORMULARIO B: CREAR PERFIL NUEVO -->
+                        <form id="form-new-register" onsubmit="handleRegisterNewUser(event)" class="hidden space-y-2.5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-1">Tu Nombre</label>
+                                    <input type="text" id="reg-name" required maxlength="18" placeholder="Ej. Sofía M."
+                                        class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-cyan-500/40 text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none text-sm font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-1">Tu Curso</label>
+                                    <select id="reg-grade" class="w-full px-3 py-2 rounded-xl bg-slate-900/90 border border-cyan-500/40 text-white focus:border-cyan-400 focus:outline-none text-sm font-semibold">
+                                        <option value="1º Primaria">1º Primaria</option>
+                                        <option value="2º Primaria">2º Primaria</option>
+                                        <option value="3º Primaria" selected>3º Primaria</option>
+                                        <option value="4º Primaria">4º Primaria</option>
+                                        <option value="5º Primaria">5º Primaria</option>
+                                        <option value="6º Primaria">6º Primaria</option>
+                                        <option value="Profe">Profe / Invitado</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1">Elige un PIN de 4 números (¡Recuérdalo!)</label>
+                                <input type="text" id="reg-pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="Ej. 1234"
+                                    class="w-full px-4 py-2 rounded-xl bg-slate-900/90 border border-amber-400/50 text-white placeholder-slate-500 focus:border-amber-300 focus:outline-none text-center tracking-[0.5em] text-lg font-cyber font-bold">
+                            </div>
+                            <div id="reg-error-msg" class="hidden text-xs text-pink-300 bg-pink-950/70 border border-pink-500/40 rounded-lg px-3 py-1.5 text-center font-bold"></div>
+                            <button type="submit"
+                                class="w-full bg-gradient-to-r from-amber-400 to-cyan-400 hover:from-amber-300 hover:to-cyan-300 text-slate-950 font-cyber font-black py-3 rounded-xl text-sm sm:text-base shadow-[0_0_20px_rgba(251,191,36,0.35)] transition active:scale-95 cursor-pointer tracking-wider">
+                                CREAR MI PERFIL Y ENTRAR ✨
                             </button>
                         </form>
                     </div>
@@ -528,7 +567,7 @@
 
                             <button type="submit"
                                 class="w-full bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-cyber font-black py-3.5 rounded-xl text-sm sm:text-base shadow-[0_0_20px_rgba(0,255,157,0.4)] transition active:scale-95 cursor-pointer tracking-wider mt-1">
-                                🎮 ¡JUGAR YA 2 EN PANTALLA!
+                                🎮 ¡JUGAR!
                             </button>
                         </form>
                     </div>
@@ -1263,6 +1302,13 @@
             document.documentElement.style.setProperty('--board-light', theme.light);
             document.documentElement.style.setProperty('--board-dark', theme.dark);
             document.documentElement.style.setProperty('--board-border', theme.border);
+            if (typeof currentProfileKey !== 'undefined' && currentProfileKey && registeredProfiles[currentProfileKey]) {
+                registeredProfiles[currentProfileKey].boardTheme = theme.id;
+                localStorage.setItem('muelle_tinto_profiles', JSON.stringify(registeredProfiles));
+                if (useFirebase) {
+                    db.ref('profiles/' + currentProfileKey + '/boardTheme').set(theme.id);
+                }
+            }
             renderBoardThemesGrid();
         }
 
@@ -1382,6 +1428,19 @@
         function saveUserStats() {
             localStorage.setItem('muelle_tinto_user_stats', JSON.stringify(userStats));
             updateLobbyRewardsSummary();
+            if (currentProfileKey && registeredProfiles[currentProfileKey]) {
+                registeredProfiles[currentProfileKey].gamesPlayed = userStats.gamesPlayed;
+                registeredProfiles[currentProfileKey].wins = userStats.wins;
+                registeredProfiles[currentProfileKey].unlockedRewards = [...userStats.unlockedRewards];
+                localStorage.setItem('muelle_tinto_profiles', JSON.stringify(registeredProfiles));
+                if (useFirebase) {
+                    db.ref('profiles/' + currentProfileKey).update({
+                        gamesPlayed: userStats.gamesPlayed,
+                        wins: userStats.wins,
+                        unlockedRewards: [...userStats.unlockedRewards]
+                    });
+                }
+            }
         }
 
         function updateLobbyRewardsSummary() {
@@ -1805,21 +1864,153 @@
         };
 
         // =========================================================================
-        // 7. ACCESO Y NAVEGACIÓN
+        // 7. SISTEMA DE PERFILES ESCOLARES PERSISTENTES (USUARIO + PIN DE 4 CIFRAS)
         // =========================================================================
-        function handleLogin(e) {
+        let registeredProfiles = JSON.parse(localStorage.getItem('muelle_tinto_profiles')) || {};
+        let currentProfileKey = null;
+
+        function setAuthTab(tab) {
+            const isLogin = tab === 'login';
+            document.getElementById('form-existing-login').classList.toggle('hidden', !isLogin);
+            document.getElementById('form-new-register').classList.toggle('hidden', isLogin);
+            document.getElementById('login-error-msg').classList.add('hidden');
+            document.getElementById('reg-error-msg').classList.add('hidden');
+
+            document.getElementById('auth-tab-login').className = isLogin
+                ? 'py-1.5 px-2 rounded-lg bg-cyan-500 text-slate-950 transition cursor-pointer'
+                : 'py-1.5 px-2 rounded-lg text-slate-300 hover:text-white transition cursor-pointer';
+            document.getElementById('auth-tab-register').className = !isLogin
+                ? 'py-1.5 px-2 rounded-lg bg-amber-400 text-slate-950 transition cursor-pointer'
+                : 'py-1.5 px-2 rounded-lg text-slate-300 hover:text-white transition cursor-pointer';
+        }
+
+        function listenToFirebaseProfiles() {
+            populateExistingUsersDropdown();
+            if (!useFirebase) return;
+            db.ref('profiles').on('value', (snap) => {
+                const data = snap.val();
+                if (data) {
+                    registeredProfiles = { ...registeredProfiles, ...data };
+                    localStorage.setItem('muelle_tinto_profiles', JSON.stringify(registeredProfiles));
+                    populateExistingUsersDropdown();
+                }
+            });
+        }
+
+        function populateExistingUsersDropdown() {
+            const sel = document.getElementById('existing-user-select');
+            if (!sel) return;
+            const prevVal = sel.value;
+            const entries = Object.entries(registeredProfiles).sort((a, b) => a[1].fullName.localeCompare(b[1].fullName));
+
+            if (entries.length === 0) {
+                sel.innerHTML = `<option value="">Aún no hay perfiles. Pulsa "Crear perfil nuevo"</option>`;
+                return;
+            }
+
+            sel.innerHTML = `<option value="">-- Elige tu nombre --</option>` +
+                entries.map(([key, prof]) => `<option value="${key}">${prof.fullName}</option>`).join('');
+
+            const lastUsedKey = localStorage.getItem('muelle_tinto_last_profile_key');
+            if (prevVal && registeredProfiles[prevVal]) sel.value = prevVal;
+            else if (lastUsedKey && registeredProfiles[lastUsedKey]) sel.value = lastUsedKey;
+        }
+
+        function handleRegisterNewUser(e) {
             e.preventDefault();
             initAudio();
-            const name = document.getElementById('input-name').value.trim();
-            const grade = document.getElementById('input-grade').value;
-            if (!name) return;
+            const rawName = document.getElementById('reg-name').value.trim();
+            const grade = document.getElementById('reg-grade').value;
+            const pin = document.getElementById('reg-pin').value.trim();
+            const errBox = document.getElementById('reg-error-msg');
 
+            if (!rawName || !/^[0-9]{4}$/.test(pin)) {
+                errBox.textContent = 'Escribe tu nombre y un PIN de exactamente 4 números.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            const fullName = `${rawName} (${grade})`;
+            const profileKey = fullName.toLowerCase().replace(/[^a-z0-9áéíóúñ]/g, '_');
+
+            if (registeredProfiles[profileKey]) {
+                errBox.textContent = 'Ese nombre ya existe en ese curso. Entra en "Ya tengo perfil" o añade tu inicial.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            const newProfile = {
+                key: profileKey,
+                rawName: rawName,
+                grade: grade,
+                fullName: fullName,
+                pin: pin,
+                gamesPlayed: 0,
+                wins: 0,
+                points: 0,
+                bestTime: 9999,
+                bestMoves: 999,
+                unlockedRewards: [],
+                boardTheme: currentBoardTheme
+            };
+
+            registeredProfiles[profileKey] = newProfile;
+            localStorage.setItem('muelle_tinto_profiles', JSON.stringify(registeredProfiles));
+            if (useFirebase) {
+                db.ref('profiles/' + profileKey).set(newProfile);
+            }
+
+            completeProfileLogin(profileKey, newProfile);
+        }
+
+        function handleExistingUserLogin(e) {
+            e.preventDefault();
+            initAudio();
+            const profileKey = document.getElementById('existing-user-select').value;
+            const pin = document.getElementById('login-pin').value.trim();
+            const errBox = document.getElementById('login-error-msg');
+
+            if (!profileKey || !registeredProfiles[profileKey]) {
+                errBox.textContent = 'Selecciona tu usuario de la lista (o crea un perfil nuevo).';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            const prof = registeredProfiles[profileKey];
+            if (String(prof.pin) !== String(pin)) {
+                errBox.textContent = '❌ PIN incorrecto. Inténtalo de nuevo.';
+                errBox.classList.remove('hidden');
+                playSimpleTone(220, 0.2, 'sawtooth');
+                return;
+            }
+
+            errBox.classList.add('hidden');
+            completeProfileLogin(profileKey, prof);
+        }
+
+        function completeProfileLogin(profileKey, prof) {
+            currentProfileKey = profileKey;
+            localStorage.setItem('muelle_tinto_last_profile_key', profileKey);
             enteredDirectlyToDual = false;
-            currentUser = `${name} (${grade})`;
+            currentUser = prof.fullName;
+
+            // Restaurar medallas, estadísticas y tema de tablero de este usuario
+            userStats = {
+                gamesPlayed: prof.gamesPlayed || 0,
+                wins: prof.wins || 0,
+                unlockedRewards: Array.isArray(prof.unlockedRewards) ? [...prof.unlockedRewards] : []
+            };
+            saveUserStats();
+
+            if (prof.boardTheme) {
+                applyBoardTheme(prof.boardTheme);
+            }
+
             document.getElementById('badge-name').textContent = currentUser;
             document.getElementById('user-badge').classList.remove('hidden');
             document.getElementById('user-badge').classList.add('flex');
-            document.getElementById('lobby-p1-name').value = name;
+            document.getElementById('lobby-p1-name').value = prof.rawName || prof.fullName.split(' (')[0];
+            document.getElementById('login-pin').value = '';
 
             updateLobbyRewardsSummary();
             showScreen('lobby');
@@ -1827,6 +2018,7 @@
             listenToFirebaseLobby();
             listenToFirebaseLeaderboard();
             renderLeaderboard();
+            playSimpleTone(660, 0.12);
         }
 
         function handleDirectDualLogin(e) {
@@ -2994,7 +3186,8 @@
             playSimpleTone(500, 0.08);
         }
 
-        // Cargar Salón de la Fama permanente desde el inicio
+        // Cargar perfiles escolares y Salón de la Fama permanente desde el inicio
+        listenToFirebaseProfiles();
         listenToFirebaseLeaderboard();
         renderLeaderboard();
     </script>

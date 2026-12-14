@@ -466,10 +466,10 @@
                         <h3 class="font-cyber text-lg sm:text-xl font-black text-white mb-1">Online desde Casa o Máquina</h3>
                         <p class="text-xs text-slate-300 mb-4">Entra al vestíbulo para ver quién está en espera online, retar compañeros o jugar contra <strong>La Profe PerdIA</strong>.</p>
 
-                        <form onsubmit="handleQuickLobbyLogin(event)" class="space-y-3.5">
+                        <form id="quick-lobby-form" onsubmit="handleQuickLobbyLogin(event)" class="space-y-3.5">
                             <div>
                                 <label class="block text-xs font-bold uppercase tracking-wider text-cyan-300 mb-1">Tu Nombre o Apodo</label>
-                                <input type="text" id="input-name" required maxlength="18" placeholder="Ej. Sofía M."
+                                <input type="text" id="input-name" maxlength="18" placeholder="Ej. Sofía M. (o entra directo)"
                                     class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-cyan-500/40 text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none text-base font-semibold">
                             </div>
                             <div>
@@ -484,7 +484,7 @@
                                     <option value="Profe">Profe / Invitado</option>
                                 </select>
                             </div>
-                            <button type="submit"
+                            <button type="button" onclick="handleQuickLobbyLogin(event)"
                                 class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-cyber font-black py-3.5 rounded-xl text-sm sm:text-base shadow-[0_0_20px_rgba(0,240,255,0.35)] transition active:scale-95 cursor-pointer tracking-wider mt-2">
                                 ENTRAR AL VESTÍBULO ⚡
                             </button>
@@ -502,7 +502,7 @@
                         <h3 class="font-cyber text-lg sm:text-xl font-black text-emerald-300 mb-1">Duelo 2 Jugadores</h3>
                         <p class="text-xs text-slate-300 mb-3">Elige el tipo de tablero y escribid vuestros nombres:</p>
 
-                        <form onsubmit="handleDirectDualLogin(event)" class="space-y-3">
+                        <form id="direct-dual-form" onsubmit="handleDirectDualLogin(event)" class="space-y-3">
                             <!-- Selector directo desde el principio: 1 Tablero Frente a Frente vs 2 Tableros PDI -->
                             <div class="grid grid-cols-2 gap-2 bg-slate-950/90 p-1.5 rounded-xl border border-emerald-500/30 text-xs font-bold">
                                 <button type="button" onclick="selectInitialDualChoice('face1')" id="init-choice-face1" class="py-2 px-2 rounded-lg bg-emerald-400 text-slate-950 transition text-center cursor-pointer">
@@ -526,7 +526,7 @@
                                 </div>
                             </div>
 
-                            <button type="submit"
+                            <button type="button" onclick="handleDirectDualLogin(event)"
                                 class="w-full bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-cyber font-black py-3.5 rounded-xl text-sm sm:text-base shadow-[0_0_20px_rgba(0,255,157,0.4)] transition active:scale-95 cursor-pointer tracking-wider mt-1">
                                 🎮 ¡JUGAR!
                             </button>
@@ -1903,15 +1903,12 @@
         let currentProfileKey = null;
 
         function handleQuickLobbyLogin(e) {
-            if (e) e.preventDefault();
+            if (e && e.preventDefault) e.preventDefault();
             const nameEl = document.getElementById('input-name');
             const gradeEl = document.getElementById('input-grade');
-            const name = (nameEl ? nameEl.value : '').trim();
+            const rawName = (nameEl ? nameEl.value : '').trim();
+            const name = rawName || 'Jugador/a';
             const grade = gradeEl ? gradeEl.value : '3º Primaria';
-            if (!name) {
-                if (nameEl) nameEl.focus();
-                return;
-            }
 
             currentProfileKey = null;
             enteredDirectlyToDual = false;

@@ -1903,11 +1903,15 @@
         let currentProfileKey = null;
 
         function handleQuickLobbyLogin(e) {
-            e.preventDefault();
-            initAudio();
-            const name = document.getElementById('input-name').value.trim();
-            const grade = document.getElementById('input-grade').value;
-            if (!name) return;
+            if (e) e.preventDefault();
+            const nameEl = document.getElementById('input-name');
+            const gradeEl = document.getElementById('input-grade');
+            const name = (nameEl ? nameEl.value : '').trim();
+            const grade = gradeEl ? gradeEl.value : '3º Primaria';
+            if (!name) {
+                if (nameEl) nameEl.focus();
+                return;
+            }
 
             currentProfileKey = null;
             enteredDirectlyToDual = false;
@@ -1915,13 +1919,14 @@
             document.getElementById('badge-name').textContent = currentUser;
             document.getElementById('user-badge').classList.remove('hidden');
             document.getElementById('user-badge').classList.add('flex');
-            document.getElementById('lobby-p1-name').value = name;
+            const p1Input = document.getElementById('lobby-p1-name');
+            if (p1Input) p1Input.value = name;
 
             updateLobbyRewardsSummary();
             showScreen('lobby');
-            startClassicalMusic();
-            listenToFirebaseLobby();
-            listenToFirebaseLeaderboard();
+            try { initAudio(); startClassicalMusic(); } catch (err) {}
+            try { listenToFirebaseLobby(); } catch (err) {}
+            try { listenToFirebaseLeaderboard(); } catch (err) {}
             renderLeaderboard();
         }
 
@@ -2070,25 +2075,25 @@
 
             updateLobbyRewardsSummary();
             showScreen('lobby');
-            startClassicalMusic();
-            listenToFirebaseLobby();
-            listenToFirebaseLeaderboard();
+            try { initAudio(); startClassicalMusic(); playSimpleTone(660, 0.12); } catch (err) {}
+            try { listenToFirebaseLobby(); } catch (err) {}
+            try { listenToFirebaseLeaderboard(); } catch (err) {}
             renderLeaderboard();
-            playSimpleTone(660, 0.12);
         }
 
         function handleDirectDualLogin(e) {
-            e.preventDefault();
-            initAudio();
-            const p1 = document.getElementById('direct-p1-name').value.trim() || 'JUGADOR 1';
-            const p2 = document.getElementById('direct-p2-name').value.trim() || 'JUGADOR 2';
+            if (e) e.preventDefault();
+            try { initAudio(); } catch (err) {}
+            const p1 = (document.getElementById('direct-p1-name').value || '').trim() || 'JUGADOR 1';
+            const p2 = (document.getElementById('direct-p2-name').value || '').trim() || 'JUGADOR 2';
             enteredDirectlyToDual = true;
             startLocalTwoPlayers(p1, p2);
         }
 
         function startLocalTwoPlayersFromLobby() {
-            const p1 = document.getElementById('lobby-p1-name').value.trim() || (currentUser ? currentUser.split(' (')[0] : 'JUGADOR 1');
-            const p2 = document.getElementById('lobby-p2-name').value.trim() || 'JUGADOR 2';
+            try { initAudio(); } catch (err) {}
+            const p1 = (document.getElementById('lobby-p1-name').value || '').trim() || (currentUser ? currentUser.split(' (')[0] : 'JUGADOR 1');
+            const p2 = (document.getElementById('lobby-p2-name').value || '').trim() || 'JUGADOR 2';
             enteredDirectlyToDual = false;
             startLocalTwoPlayers(p1, p2);
         }
@@ -2536,15 +2541,15 @@
             const singleContainer = document.getElementById('single-dual-container');
 
             if (mode === 'face1') {
+                dualContainer.className = 'hidden';
                 dualContainer.style.display = 'none';
-                dualContainer.classList.add('hidden');
+                singleContainer.className = 'max-w-md mx-auto space-y-2.5';
                 singleContainer.style.display = 'block';
-                singleContainer.classList.remove('hidden');
             } else {
+                singleContainer.className = 'hidden';
                 singleContainer.style.display = 'none';
-                singleContainer.classList.add('hidden');
+                dualContainer.className = 'grid grid-cols-1 md:grid-cols-2 gap-6 items-center';
                 dualContainer.style.display = 'grid';
-                dualContainer.classList.remove('hidden');
             }
             renderDualBoards();
         }

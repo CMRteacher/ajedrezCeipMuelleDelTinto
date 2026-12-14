@@ -141,21 +141,50 @@
         .face-to-face-p2 {
             transform: rotate(180deg);
         }
-        .face-to-face-grid {
-            display: flex !important;
-            flex-direction: column-reverse !important;
-            align-items: center !important;
-            gap: 1.25rem !important;
-        }
-        .face-to-face-grid > div {
-            width: 100%;
-            max-width: 460px;
-        }
         .single-board-face-to-face .piece-black-flipped {
             transform: rotate(180deg);
         }
         .single-board-face-to-face .square:hover .piece-black-flipped {
             transform: rotate(180deg) scale(1.08);
+        }
+        /* Modo Pantalla Grande / PDI: deja SOLO el tablero o los tableros en grande y oculta el resto de barras */
+        body.clean-board-mode header,
+        body.clean-board-mode footer,
+        body.clean-board-mode #game-side-panel,
+        body.clean-board-mode #dual-top-controls,
+        body.clean-board-mode #opponent-bar,
+        body.clean-board-mode #player-bar,
+        body.clean-board-mode #chess-clock-container {
+            display: none !important;
+        }
+        body.clean-board-mode main {
+            max-width: 100vw !important;
+            min-height: 100vh !important;
+            padding: 0.75rem !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        body.clean-board-mode #game-grid {
+            display: flex !important;
+            justify-content: center !important;
+            width: 100% !important;
+        }
+        body.clean-board-mode .board-wrapper,
+        body.clean-board-mode .chess-board {
+            max-width: min(88vh, 92vw) !important;
+            width: min(88vh, 92vw) !important;
+        }
+        body.clean-board-mode #single-dual-container {
+            max-width: min(82vh, 92vw) !important;
+            width: min(82vh, 92vw) !important;
+        }
+        body.clean-board-mode #dual-boards-container {
+            width: 100% !important;
+            max-width: 96vw !important;
+        }
+        body.clean-board-mode .chess-board-dual {
+            max-width: min(74vh, 44vw) !important;
         }
 
         .board-p1-active {
@@ -285,6 +314,10 @@
     </style>
 </head>
 <body class="flex flex-col justify-between view-auto">
+    <!-- Botón flotante discreto para salir del modo solo tablero -->
+    <button id="btn-exit-clean-board" onclick="exitCleanBoardMode()" class="hidden fixed top-3 right-3 z-50 bg-slate-900/90 hover:bg-pink-600 text-cyan-300 hover:text-white border border-cyan-400/50 px-3.5 py-2 rounded-full text-xs font-cyber font-bold shadow-lg backdrop-blur-md cursor-pointer">
+        ✕ Salir pantalla grande
+    </button>
 
     <!-- HEADER FUTURISTA CON MENÚ A LA DERECHA -->
     <header class="glass-panel border-b border-cyan-500/30 sticky top-0 z-30">
@@ -386,10 +419,10 @@
     <!-- CONTENEDOR PRINCIPAL -->
     <main class="max-w-7xl mx-auto w-full px-4 py-6 flex-grow flex flex-col justify-center">
 
-        <!-- PANTALLA 1: ACCESO DUAL DESDE EL PRINCIPIO -->
-        <section id="screen-login" class="max-w-4xl mx-auto w-full space-y-5">
+        <!-- PANTALLA 1: TODAS LAS OPCIONES DESDE EL PRINCIPIO + SALÓN DE LA FAMA PERMANENTE -->
+        <section id="screen-login" class="max-w-5xl mx-auto w-full space-y-6">
             <div class="text-center">
-                <div class="w-28 h-28 mx-auto mb-2 relative">
+                <div class="w-24 h-24 mx-auto mb-2 relative">
                     <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-cyan-400 via-emerald-400 to-pink-500 animate-spin opacity-60 blur-sm" style="animation-duration: 9s;"></div>
                     <svg viewBox="0 0 160 160" class="w-full h-full relative z-10 drop-shadow-[0_0_15px_rgba(0,240,255,0.5)]">
                         <circle cx="80" cy="80" r="76" fill="#0a1220" stroke="#00f0ff" stroke-width="3"/>
@@ -419,19 +452,19 @@
                     </svg>
                 </div>
                 <h2 class="font-cyber text-2xl sm:text-3xl font-black text-white neon-text-cyan tracking-wide">ARENA DE AJEDREZ</h2>
-                <p class="text-cyan-200/85 text-sm mt-1">Elige cómo quieres entrar hoy al club del colegio</p>
+                <p class="text-cyan-200/85 text-sm mt-1">Elige modo de juego o consulta el Salón de la Fama del colegio</p>
             </div>
 
             <div class="grid md:grid-cols-2 gap-6">
-                <!-- OPCIÓN 1: 1 JUGADOR -->
+                <!-- OPCIÓN 1: 1 JUGADOR (ONLINE DESDE CASA O CONTRA LA MÁQUINA) -->
                 <div class="glass-panel rounded-3xl p-6 sm:p-7 relative overflow-hidden flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-3">
                             <span class="bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">1 Jugador</span>
-                            <span class="text-2xl">🌐👩‍🏫</span>
+                            <span class="text-2xl">🌐🤖</span>
                         </div>
-                        <h3 class="font-cyber text-lg sm:text-xl font-black text-white mb-1">Online desde Casa o IA</h3>
-                        <p class="text-xs text-slate-300 mb-4">Entra con tu nombre para jugar contra <strong>La Profe PerdIA</strong>, retar a compañeros online, desbloquear medallas y sumar puntos.</p>
+                        <h3 class="font-cyber text-lg sm:text-xl font-black text-white mb-1">Online o Contra la Máquina</h3>
+                        <p class="text-xs text-slate-300 mb-4">Entra con tu nombre para jugar online con un compañero (1 tablero) o entrenar contra <strong>La Profe PerdIA</strong> y sumar puntos.</p>
 
                         <form onsubmit="handleLogin(event)" class="space-y-3.5">
                             <div>
@@ -452,36 +485,49 @@
                                 </select>
                             </div>
                             <button type="submit"
-                                class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-cyber font-black py-3.5 rounded-xl text-sm sm:text-base shadow-[0_0_20px_rgba(0,240,255,0.35)] transition transform hover:scale-[1.02] cursor-pointer tracking-wider mt-2">
+                                class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-cyber font-black py-3.5 rounded-xl text-sm sm:text-base shadow-[0_0_20px_rgba(0,240,255,0.35)] transition active:scale-95 cursor-pointer tracking-wider mt-2">
                                 ENTRAR AL VESTÍBULO ⚡
                             </button>
                         </form>
                     </div>
                 </div>
 
-                <!-- OPCIÓN 2: 2 JUGADORES EN PDI -->
+                <!-- OPCIÓN 2: 2 JUGADORES EN LA MISMA PANTALLA (CON ELECCIÓN DESDE EL PRINCIPIO) -->
                 <div class="glass-panel rounded-3xl p-6 sm:p-7 border-2 border-emerald-400/50 bg-gradient-to-b from-slate-900/90 to-emerald-950/30 relative overflow-hidden flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-3">
-                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">PDI / Misma Pantalla</span>
+                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">2 Jugadores • Misma Pantalla</span>
                             <span class="text-2xl">🖥️👥</span>
                         </div>
                         <h3 class="font-cyber text-lg sm:text-xl font-black text-emerald-300 mb-1">Duelo 2 Jugadores</h3>
-                        <p class="text-xs text-slate-300 mb-4">Ideal para jugar frente a frente en una tablet/móvil (1 tablero central) o en la Pizarra Digital del cole (2 tableros).</p>
+                        <p class="text-xs text-slate-300 mb-3">Elige el tipo de tablero y escribid vuestros nombres:</p>
 
-                        <form onsubmit="handleDirectDualLogin(event)" class="space-y-3.5">
-                            <div>
-                                <label class="block text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1">⚪ Nombre Jugador 1 (Blancas)</label>
-                                <input type="text" id="direct-p1-name" maxlength="18" placeholder="Ej. Hugo (o déjalo vacío)"
-                                    class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-emerald-500/40 text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none text-base font-semibold">
+                        <form onsubmit="handleDirectDualLogin(event)" class="space-y-3">
+                            <!-- Selector directo desde el principio: 1 Tablero Frente a Frente vs 2 Tableros PDI -->
+                            <div class="grid grid-cols-2 gap-2 bg-slate-950/90 p-1.5 rounded-xl border border-emerald-500/30 text-xs font-bold">
+                                <button type="button" onclick="selectInitialDualChoice('face1')" id="init-choice-face1" class="py-2 px-2 rounded-lg bg-emerald-400 text-slate-950 transition text-center cursor-pointer">
+                                    🎯 1 Tablero (Mesa)
+                                </button>
+                                <button type="button" onclick="selectInitialDualChoice('pdi')" id="init-choice-pdi" class="py-2 px-2 rounded-lg text-slate-300 hover:text-white transition text-center cursor-pointer">
+                                    🖥️ 2 Tableros (PDI)
+                                </button>
                             </div>
-                            <div>
-                                <label class="block text-xs font-bold uppercase tracking-wider text-cyan-300 mb-1">⚫ Nombre Jugador 2 (Negras)</label>
-                                <input type="text" id="direct-p2-name" maxlength="18" placeholder="Ej. Valeria (o déjalo vacío)"
-                                    class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-cyan-500/40 text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none text-base font-semibold">
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-emerald-300 mb-1">⚪ Jugador 1 (Blancas)</label>
+                                    <input type="text" id="direct-p1-name" maxlength="18" placeholder="Ej. Hugo"
+                                        class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-emerald-500/40 text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none text-sm font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-1">⚫ Jugador 2 (Negras)</label>
+                                    <input type="text" id="direct-p2-name" maxlength="18" placeholder="Ej. Valeria"
+                                        class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-cyan-500/40 text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none text-sm font-semibold">
+                                </div>
                             </div>
+
                             <button type="submit"
-                                class="w-full bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-cyber font-black py-3.5 rounded-xl text-sm sm:text-base shadow-[0_0_20px_rgba(0,255,157,0.4)] transition transform hover:scale-[1.02] cursor-pointer tracking-wider mt-2">
+                                class="w-full bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-cyber font-black py-3.5 rounded-xl text-sm sm:text-base shadow-[0_0_20px_rgba(0,255,157,0.4)] transition active:scale-95 cursor-pointer tracking-wider mt-1">
                                 🎮 ¡JUGAR YA 2 EN PANTALLA!
                             </button>
                         </form>
@@ -489,16 +535,58 @@
                 </div>
             </div>
 
-            <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-5 text-sm sm:text-base pt-2">
-                <button onclick="openTutorialModal()" class="bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 px-4 py-2 rounded-2xl font-bold transition shadow-sm">
+            <!-- Accesos directos grandes -->
+            <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-4 text-sm sm:text-base">
+                <button onclick="openTutorialModal()" class="bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 px-4 py-2 rounded-2xl font-bold transition shadow-sm cursor-pointer">
                     🎓 Academia: Aprende a jugar
                 </button>
-                <button onclick="openRewardsAndLegendsModal('legends')" class="bg-pink-500/15 hover:bg-pink-500/25 border border-pink-400/40 text-pink-300 px-4 py-2 rounded-2xl font-bold transition shadow-sm">
+                <button onclick="openRewardsAndLegendsModal('legends')" class="bg-pink-500/15 hover:bg-pink-500/25 border border-pink-400/40 text-pink-300 px-4 py-2 rounded-2xl font-bold transition shadow-sm cursor-pointer">
                     📖 Historias de Ajedrecistas Famosos
                 </button>
-                <button onclick="openBoardThemeModal()" class="bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-300 px-4 py-2 rounded-2xl font-bold transition shadow-sm">
+                <button onclick="openBoardThemeModal()" class="bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-300 px-4 py-2 rounded-2xl font-bold transition shadow-sm cursor-pointer">
                     🎨 Elegir estilo de tablero
                 </button>
+            </div>
+
+            <!-- SALÓN DE LA FAMA VISIBLE DESDE EL INICIO (PERMANENTE EN NUBE Y LOCAL) -->
+            <div class="glass-panel rounded-3xl p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-cyan-500/20">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">🏆</span>
+                        <div>
+                            <h3 class="font-cyber text-base sm:text-lg font-bold text-white neon-text-cyan">SALÓN DE LA FAMA • MUELLE DEL TINTO</h3>
+                            <p class="text-xs text-cyan-200/70">Puntuaciones permanentes del alumnado del colegio</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-700 self-start sm:self-auto">
+                        <button onclick="filterLeaderboard('points')" id="home-tab-points" class="px-3 py-1 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition">⭐ Puntos</button>
+                        <button onclick="filterLeaderboard('speed')" id="home-tab-speed" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800 transition">⚡ Más Rápidos</button>
+                        <select id="home-filter-grade" onchange="renderLeaderboard()" class="text-xs font-bold bg-slate-800 text-cyan-300 px-2 py-1 rounded-lg border border-cyan-500/30 outline-none">
+                            <option value="ALL">Todos los cursos</option>
+                            <option value="1º Primaria">1º Primaria</option>
+                            <option value="2º Primaria">2º Primaria</option>
+                            <option value="3º Primaria">3º Primaria</option>
+                            <option value="4º Primaria">4º Primaria</option>
+                            <option value="5º Primaria">5º Primaria</option>
+                            <option value="6º Primaria">6º Primaria</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto max-h-72 overflow-y-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="text-[11px] uppercase text-cyan-400 border-b border-slate-700/80 font-cyber">
+                                <th class="py-2.5 px-3">Puesto</th>
+                                <th class="py-2.5 px-3">Alumno/a</th>
+                                <th class="py-2.5 px-3 text-center">Victorias</th>
+                                <th class="py-2.5 px-3 text-center">Mejor Récord</th>
+                                <th class="py-2.5 px-3 text-right">Puntos</th>
+                            </tr>
+                        </thead>
+                        <tbody id="home-leaderboard-body" class="divide-y divide-slate-800/80 text-sm"></tbody>
+                    </table>
+                </div>
             </div>
         </section>
 
@@ -800,7 +888,7 @@
                 </div>
 
                 <!-- PANEL LATERAL PROFE PERDIA, REACCIONES CON CONFETI E HISTORIAL COMPLETO -->
-                <div class="space-y-4">
+                <div id="game-side-panel" class="space-y-4">
                     <div class="glass-panel-magenta rounded-2xl p-4 relative overflow-hidden">
                         <div class="flex items-center gap-3 mb-2">
                             <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-pink-500/30 to-cyan-400/30 border-2 border-pink-400/70 flex items-center justify-center shadow-[0_0_14px_rgba(255,42,133,0.5)] shrink-0 overflow-hidden p-0.5">
@@ -860,8 +948,8 @@
 
         <!-- PANTALLA 3B: MODO DUELO 2 JUGADORES (1 TABLERO FRENTE A FRENTE O 2 TABLEROS LADO A LADO) -->
         <section id="screen-dual-game" class="hidden space-y-3">
-            <!-- Cabecera compacta con botones claros para elegir tipo de tablero -->
-            <div class="glass-panel rounded-2xl p-3 sm:px-4 space-y-2.5">
+            <!-- Cabecera de control (se oculta automáticamente al activar Pantalla Grande / PDI) -->
+            <div id="dual-top-controls" class="glass-panel rounded-2xl p-3 sm:px-4 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
                     <div class="min-w-0">
                         <h3 class="font-cyber font-black text-xs sm:text-base text-white truncate">⚔️ DUELO 2 JUGADORES</h3>
@@ -869,10 +957,10 @@
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
                         <span id="dual-pace-badge" class="hidden sm:inline-block text-xs bg-slate-800 border border-cyan-500/30 px-2.5 py-1 rounded-xl text-cyan-300 font-bold">♾️ Libre</span>
-                        <button onclick="undoLastMoveDual()" class="text-xs bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/50 px-2.5 py-1.5 rounded-xl font-bold transition">
+                        <button onclick="undoLastMoveDual()" class="text-xs bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/50 px-2.5 py-1.5 rounded-xl font-bold transition cursor-pointer">
                             ↩ Deshacer
                         </button>
-                        <button onclick="confirmExitDualGame()" class="text-xs bg-pink-600/30 hover:bg-pink-600/50 text-pink-200 border border-pink-500/50 px-2.5 py-1.5 rounded-xl font-bold transition">
+                        <button onclick="confirmExitDualGame()" class="text-xs bg-pink-600/30 hover:bg-pink-600/50 text-pink-200 border border-pink-500/50 px-2.5 py-1.5 rounded-xl font-bold transition cursor-pointer">
                             Salir
                         </button>
                     </div>
@@ -880,10 +968,10 @@
 
                 <!-- Botones grandes para elegir 1 Tablero Frente a Frente vs 2 Tableros Lado a Lado -->
                 <div class="grid grid-cols-2 gap-2 bg-slate-950/80 p-1 rounded-xl border border-cyan-500/30 text-xs font-bold">
-                    <button onclick="setDualLayout('face1')" id="btn-dual-face1" class="py-2 px-2 rounded-lg bg-emerald-400 text-slate-950 transition text-center">
+                    <button onclick="setDualLayout('face1')" id="btn-dual-face1" class="py-2 px-2 rounded-lg bg-emerald-400 text-slate-950 transition text-center cursor-pointer">
                         🎯 1 Tablero (Frente a Frente)
                     </button>
-                    <button onclick="setDualLayout('pdi')" id="btn-dual-pdi" class="py-2 px-2 rounded-lg text-slate-300 hover:text-white transition text-center">
+                    <button onclick="setDualLayout('pdi')" id="btn-dual-pdi" class="py-2 px-2 rounded-lg text-slate-300 hover:text-white transition text-center cursor-pointer">
                         🖥️ 2 Tableros (Lado a Lado)
                     </button>
                 </div>
@@ -893,9 +981,9 @@
                 <div id="dual-countdown-bar" class="bg-gradient-to-r from-emerald-400 via-amber-400 to-pink-500 h-full transition-all duration-300" style="width: 100%"></div>
             </div>
 
-            <!-- OPCIÓN A (POR DEFECTO): 1 SOLO TABLERO CENTRAL COMPARTIDO FRENTE A FRENTE -->
+            <!-- OPCIÓN A: 1 SOLO TABLERO CENTRAL COMPARTIDO FRENTE A FRENTE (CON FICHAS A CADA LADO) -->
             <div id="single-dual-container" class="max-w-md mx-auto space-y-2.5">
-                <!-- Barra Jugador 2 (Negras - Girada 180° hacia el jugador de enfrente) -->
+                <!-- Barra Jugador 2 (Negras - Girada 180° hacia el alumno sentado enfrente) -->
                 <div id="single-bar-b" class="glass-panel rounded-2xl px-4 py-2 flex items-center justify-between border border-slate-700 face-to-face-p2">
                     <div class="flex items-center gap-2">
                         <span id="single-led-b" class="w-3 h-3 rounded-full bg-slate-600"></span>
@@ -904,10 +992,10 @@
                     <span id="single-clock-b" class="font-cyber font-black text-base sm:text-lg text-white">00:00</span>
                 </div>
 
-                <!-- Tablero Central Único -->
+                <!-- Único Tablero Central -->
                 <div id="board-single-dual" class="chess-board single-board-face-to-face"></div>
 
-                <!-- Barra Jugador 1 (Blancas - Orientada hacia el jugador de este lado) -->
+                <!-- Barra Jugador 1 (Blancas - Orientada hacia el alumno de este lado) -->
                 <div id="single-bar-w" class="glass-panel rounded-2xl px-4 py-2 flex items-center justify-between border-2 border-emerald-400">
                     <div class="flex items-center gap-2">
                         <span id="single-led-w" class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></span>
@@ -917,7 +1005,7 @@
                 </div>
             </div>
 
-            <!-- OPCIÓN B: 2 TABLEROS LADO A LADO (PARA PIZARRA DIGITAL PDI) -->
+            <!-- OPCIÓN B: 2 TABLEROS LADO A LADO (SOLO SE MUESTRA SI SE ELIGE 2 TABLEROS) -->
             <div id="dual-boards-container" class="hidden grid md:grid-cols-2 gap-6 items-center">
                 <div id="zone-p1" class="glass-panel rounded-3xl p-4 sm:p-5 border-2 border-emerald-400 transition-all">
                     <div class="flex items-center justify-between mb-3 bg-emerald-950/60 border border-emerald-500/40 rounded-2xl px-4 py-2.5">
@@ -1603,14 +1691,53 @@
             document.body.classList.add('view-' + mode);
             ['auto', 'mobile', 'tablet', 'pdi'].forEach(m => {
                 const btn = document.getElementById('btn-view-' + m);
-                if (m === mode) btn.className = 'px-2 py-1 rounded-lg bg-cyan-500 text-slate-950 transition';
-                else btn.className = 'px-2 py-1 rounded-lg text-slate-300 hover:text-white transition';
+                if (btn) {
+                    if (m === mode) btn.className = 'px-2 py-1 rounded-lg bg-cyan-500 text-slate-950 transition';
+                    else btn.className = 'px-2 py-1 rounded-lg text-slate-300 hover:text-white transition';
+                }
             });
+
+            // Si estamos dentro de una partida y pulsa PDI / Pantalla Grande, dejamos SOLO los tableros en grande
+            const inGame = !document.getElementById('screen-game').classList.contains('hidden') ||
+                           !document.getElementById('screen-dual-game').classList.contains('hidden');
+            if (mode === 'pdi' && inGame) {
+                enterCleanBoardMode();
+            } else {
+                exitCleanBoardMode();
+            }
+        }
+
+        function enterCleanBoardMode() {
+            document.body.classList.add('clean-board-mode');
+            const exitBtn = document.getElementById('btn-exit-clean-board');
+            if (exitBtn) exitBtn.classList.remove('hidden');
+            const el = document.documentElement;
+            if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+            else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+        }
+
+        function exitCleanBoardMode() {
+            document.body.classList.remove('clean-board-mode');
+            const exitBtn = document.getElementById('btn-exit-clean-board');
+            if (exitBtn) exitBtn.classList.add('hidden');
+            if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+            else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
         }
 
         function toggleFullScreen() {
-            if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
-            else document.exitFullscreen().catch(() => {});
+            const inGame = !document.getElementById('screen-game').classList.contains('hidden') ||
+                           !document.getElementById('screen-dual-game').classList.contains('hidden');
+            if (document.body.classList.contains('clean-board-mode') || document.fullscreenElement || document.webkitFullscreenElement) {
+                exitCleanBoardMode();
+            } else {
+                if (inGame) {
+                    enterCleanBoardMode();
+                } else {
+                    const el = document.documentElement;
+                    if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+                    else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+                }
+            }
         }
 
         // =========================================================================
@@ -1952,45 +2079,55 @@
 
         function filterLeaderboard(tab) {
             currentLeaderboardTab = tab;
-            document.getElementById('tab-points').className = tab === 'points'
-                ? 'px-3 py-1 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition'
-                : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800 transition';
-            document.getElementById('tab-speed').className = tab === 'speed'
-                ? 'px-3 py-1 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition'
-                : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800 transition';
+            ['tab-points', 'home-tab-points'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.className = tab === 'points'
+                    ? 'px-3 py-1 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition'
+                    : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800 transition';
+            });
+            ['tab-speed', 'home-tab-speed'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.className = tab === 'speed'
+                    ? 'px-3 py-1 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition'
+                    : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800 transition';
+            });
             renderLeaderboard();
         }
 
         function renderLeaderboard() {
-            const gradeFilter = document.getElementById('filter-grade').value;
+            const onHome = !document.getElementById('screen-login').classList.contains('hidden');
+            const filterEl = document.getElementById(onHome ? 'home-filter-grade' : 'filter-grade') || document.getElementById('filter-grade');
+            const gradeFilter = filterEl ? filterEl.value : 'ALL';
+
             let list = [...leaderboardData];
             if (gradeFilter !== 'ALL') list = list.filter(p => p.name.includes(gradeFilter));
 
             if (currentLeaderboardTab === 'points') list.sort((a, b) => b.points - a.points);
             else list.sort((a, b) => (a.bestTime || 9999) - (b.bestTime || 9999));
 
-            const tbody = document.getElementById('leaderboard-body');
-            if (list.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400 text-xs">Aún no hay partidas registradas en esta categoría. ¡Sé el primero en entrar al Salón de la Fama!</td></tr>`;
-                return;
-            }
+            const rowsHtml = list.length === 0
+                ? `<tr><td colspan="5" class="py-6 text-center text-slate-400 text-xs">Aún no hay partidas registradas en esta categoría. ¡Sé el primero en entrar al Salón de la Fama!</td></tr>`
+                : list.map((player, idx) => {
+                    const pos = idx + 1;
+                    const medal = pos === 1 ? '🥇' : pos === 2 ? '🥈' : pos === 3 ? '🥉' : `<span class="font-bold text-slate-500">#${pos}</span>`;
+                    const isMe = player.name === currentUser || player.name === lastHighlightedUser;
+                    const rowClass = isMe ? 'bg-cyan-500/15 border-l-4 border-cyan-400' : 'hover:bg-slate-800/40';
+                    const timeText = player.bestTime && player.bestTime < 9999 ? `${formatTime(player.bestTime)} (${player.bestMoves} jug.)` : '—';
+                    return `
+                        <tr class="${rowClass} transition">
+                            <td class="py-2.5 px-3 text-base">${medal}</td>
+                            <td class="py-2.5 px-3 font-bold text-white">${player.name} ${isMe ? '<span class="text-[10px] bg-cyan-400 text-slate-950 px-1.5 py-0.5 rounded ml-1 font-cyber">TÚ</span>' : ''}</td>
+                            <td class="py-2.5 px-3 text-center text-slate-300">${player.wins}</td>
+                            <td class="py-2.5 px-3 text-center text-xs text-cyan-300 font-mono">${timeText}</td>
+                            <td class="py-2.5 px-3 text-right font-cyber font-black text-amber-400">${player.points} pts</td>
+                        </tr>
+                    `;
+                }).join('');
 
-            tbody.innerHTML = list.map((player, idx) => {
-                const pos = idx + 1;
-                const medal = pos === 1 ? '🥇' : pos === 2 ? '🥈' : pos === 3 ? '🥉' : `<span class="font-bold text-slate-500">#${pos}</span>`;
-                const isMe = player.name === currentUser || player.name === lastHighlightedUser;
-                const rowClass = isMe ? 'bg-cyan-500/15 border-l-4 border-cyan-400' : 'hover:bg-slate-800/40';
-                const timeText = player.bestTime && player.bestTime < 9999 ? `${formatTime(player.bestTime)} (${player.bestMoves} jug.)` : '—';
-                return `
-                    <tr class="${rowClass} transition">
-                        <td class="py-2.5 px-3 text-base">${medal}</td>
-                        <td class="py-2.5 px-3 font-bold text-white">${player.name} ${isMe ? '<span class="text-[10px] bg-cyan-400 text-slate-950 px-1.5 py-0.5 rounded ml-1 font-cyber">TÚ</span>' : ''}</td>
-                        <td class="py-2.5 px-3 text-center text-slate-300">${player.wins}</td>
-                        <td class="py-2.5 px-3 text-center text-xs text-cyan-300 font-mono">${timeText}</td>
-                        <td class="py-2.5 px-3 text-right font-cyber font-black text-amber-400">${player.points} pts</td>
-                    </tr>
-                `;
-            }).join('');
+            ['leaderboard-body', 'home-leaderboard-body'].forEach(tbodyId => {
+                const tbody = document.getElementById(tbodyId);
+                if (tbody) tbody.innerHTML = rowsHtml;
+            });
         }
 
         // =========================================================================
@@ -2124,14 +2261,26 @@
         // =========================================================================
         let dualLayoutMode = 'face1'; // 'face1' = 1 tablero central frente a frente (por defecto), 'pdi' = 2 tableros lado a lado
 
+        function selectInitialDualChoice(mode) {
+            dualLayoutMode = mode;
+            ['face1', 'pdi'].forEach(m => {
+                const btn = document.getElementById('init-choice-' + m);
+                if (btn) {
+                    btn.className = m === mode
+                        ? 'py-2 px-2 rounded-lg bg-emerald-400 text-slate-950 transition text-center cursor-pointer'
+                        : 'py-2 px-2 rounded-lg text-slate-300 hover:text-white transition text-center cursor-pointer';
+                }
+            });
+        }
+
         function setDualLayout(mode) {
             dualLayoutMode = mode;
             ['face1', 'pdi'].forEach(m => {
                 const btn = document.getElementById('btn-dual-' + m);
                 if (btn) {
                     btn.className = m === mode
-                        ? 'py-2 px-2 rounded-lg bg-emerald-400 text-slate-950 transition text-center'
-                        : 'py-2 px-2 rounded-lg text-slate-300 hover:text-white transition text-center';
+                        ? 'py-2 px-2 rounded-lg bg-emerald-400 text-slate-950 transition text-center cursor-pointer'
+                        : 'py-2 px-2 rounded-lg text-slate-300 hover:text-white transition text-center cursor-pointer';
                 }
             });
 
@@ -2139,10 +2288,14 @@
             const singleContainer = document.getElementById('single-dual-container');
 
             if (mode === 'face1') {
+                dualContainer.style.display = 'none';
                 dualContainer.classList.add('hidden');
+                singleContainer.style.display = 'block';
                 singleContainer.classList.remove('hidden');
             } else {
+                singleContainer.style.display = 'none';
                 singleContainer.classList.add('hidden');
+                dualContainer.style.display = 'grid';
                 dualContainer.classList.remove('hidden');
             }
             renderDualBoards();
@@ -2346,12 +2499,50 @@
 
             if (game.game_over()) {
                 stopGameClock();
-                const winner = game.in_checkmate() ? (game.turn() === 'b' ? `${dualPlayer1Name} (Blancas)` : `${dualPlayer2Name} (Negras)`) : 'Empate';
+                exitCleanBoardMode();
+                const isMate = game.in_checkmate();
+                const p1Won = isMate && game.turn() === 'b';
+                const p2Won = isMate && game.turn() === 'w';
+                const winnerLabel = p1Won ? dualPlayer1Name : (p2Won ? dualPlayer2Name : null);
+
+                // Guardar puntuación permanente si el ganador tiene nombre propio
+                if (winnerLabel && winnerLabel !== 'JUGADOR 1' && winnerLabel !== 'JUGADOR 2') {
+                    const formattedWinner = `${winnerLabel} (Duelo)`;
+                    let rec = leaderboardData.find(p => p.name.toUpperCase() === formattedWinner.toUpperCase());
+                    if (!rec) {
+                        rec = { name: formattedWinner, points: 0, wins: 0, bestTime: 9999, bestMoves: 999 };
+                        leaderboardData.push(rec);
+                    }
+                    const movesNum = Math.max(1, Math.ceil(moveCount / 2));
+                    rec.points += 100;
+                    rec.wins += 1;
+                    if (totalGameSeconds < rec.bestTime) {
+                        rec.bestTime = totalGameSeconds;
+                        rec.bestMoves = movesNum;
+                    }
+                    lastHighlightedUser = rec.name;
+                    saveLeaderboardLocally();
+                    if (useFirebase) {
+                        const safeKey = rec.name.replace(/[.#$\[\]]/g, '_');
+                        db.ref('leaderboard/' + safeKey).set(rec);
+                    }
+                }
+
                 playWinFanfare();
                 setTimeout(() => {
-                    alert(winner === 'Empate' ? '🤝 ¡Partida en Tablas!' : `🏆 ¡JAQUE MATE! Gana ${winner}`);
-                    if (enteredDirectlyToDual || !currentUser) showScreen('login');
-                    else { showScreen('lobby'); startClassicalMusic(); }
+                    document.getElementById('result-emoji').textContent = winnerLabel ? '🏆' : '🤝';
+                    document.getElementById('result-title').textContent = winnerLabel ? `¡GANA ${winnerLabel}!` : '¡TABLAS!';
+                    document.getElementById('result-subtitle').textContent = winnerLabel ? '¡Jaque Mate en el Duelo! Puntuación guardada.' : 'Empate técnico en el tablero.';
+                    document.getElementById('res-base-pts').textContent = winnerLabel ? '+100 pts' : '+40 pts';
+                    document.getElementById('res-bonus-pts').textContent = 'Duelo Presencial';
+                    document.getElementById('res-stats').textContent = `${formatTime(totalGameSeconds)} • ${Math.max(1, Math.ceil(moveCount / 2))} jugadas`;
+                    document.getElementById('res-total-pts').textContent = winnerLabel ? '+100 PTS' : 'EMPATE';
+                    leaderboardData.sort((a, b) => b.points - a.points);
+                    const rankPos = lastHighlightedUser ? (leaderboardData.findIndex(p => p.name === lastHighlightedUser) + 1) : 1;
+                    document.getElementById('res-rank-banner').textContent = winnerLabel
+                        ? `📊 ${winnerLabel} queda guardado en el Salón de la Fama (Puesto #${rankPos})`
+                        : '📊 ¡Gran partida! Podéis jugar la revancha.';
+                    document.getElementById('result-modal').classList.remove('hidden');
                 }, 300);
             }
         }
@@ -2693,9 +2884,14 @@
 
         function closeResultAndGoLobby() {
             document.getElementById('result-modal').classList.add('hidden');
+            exitCleanBoardMode();
             if (roomRef) { roomRef.off(); roomRef = null; }
-            showScreen('lobby');
-            startClassicalMusic();
+            if (currentUser) {
+                showScreen('lobby');
+                startClassicalMusic();
+            } else {
+                showScreen('login');
+            }
             renderLeaderboard();
         }
 
@@ -2797,6 +2993,10 @@
             }
             playSimpleTone(500, 0.08);
         }
+
+        // Cargar Salón de la Fama permanente desde el inicio
+        listenToFirebaseLeaderboard();
+        renderLeaderboard();
     </script>
 </body>
 </html>

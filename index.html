@@ -134,7 +134,28 @@
             overflow: hidden;
             margin: 0 auto;
             touch-action: manipulation;
-            transition: all 0.25s ease;
+            transition: all 0.3s ease;
+        }
+
+        /* Rotación 180 grados para jugar frente a frente en tablet sobre la mesa */
+        .face-to-face-p2 {
+            transform: rotate(180deg);
+        }
+        .face-to-face-grid {
+            display: flex !important;
+            flex-direction: column-reverse !important;
+            align-items: center !important;
+            gap: 1.25rem !important;
+        }
+        .face-to-face-grid > div {
+            width: 100%;
+            max-width: 460px;
+        }
+        .single-board-face-to-face .piece-black-flipped {
+            transform: rotate(180deg);
+        }
+        .single-board-face-to-face .square:hover .piece-black-flipped {
+            transform: rotate(180deg) scale(1.08);
         }
 
         .board-p1-active {
@@ -837,22 +858,36 @@
             </div>
         </section>
 
-        <!-- PANTALLA 3B: MODO DOBLE TABLERO PARA PDI / 2 JUGADORES EN LA MISMA PANTALLA -->
+        <!-- PANTALLA 3B: MODO DUELO 2 JUGADORES (FRENTE A FRENTE EN TABLET O LADO A LADO EN PDI) -->
         <section id="screen-dual-game" class="hidden space-y-4">
             <div class="glass-panel rounded-2xl p-3 sm:px-5 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
-                    <span class="text-2xl">🖥️</span>
+                    <span class="text-2xl">⚔️</span>
                     <div>
-                        <h3 class="font-cyber font-black text-base sm:text-lg text-white">MODO DUELO EN PIZARRA DIGITAL (2 TABLEROS TÁCTILES)</h3>
-                        <p id="dual-status-msg" class="text-xs sm:text-sm text-emerald-300 font-bold">Turno de JUGADOR 1 (Blancas) — Tablero Izquierdo</p>
+                        <h3 class="font-cyber font-black text-sm sm:text-lg text-white">DUELO 2 JUGADORES EN LA MISMA PANTALLA</h3>
+                        <p id="dual-status-msg" class="text-xs sm:text-sm text-emerald-300 font-bold">Turno de JUGADOR 1 (Blancas)</p>
                     </div>
                 </div>
+
+                <!-- Selector de Orientación: Frente a Frente (Tablet) vs 1 Tablero vs Lado a Lado (PDI) -->
+                <div class="flex items-center bg-slate-900/95 border border-cyan-500/40 rounded-xl p-1 text-xs font-bold gap-1" title="Elige cómo colocáis la pantalla">
+                    <button onclick="setDualLayout('face2')" id="btn-dual-face2" class="px-2.5 py-1.5 rounded-lg bg-emerald-400 text-slate-950 transition">
+                        🪑 Frente a Frente (2 Tableros)
+                    </button>
+                    <button onclick="setDualLayout('face1')" id="btn-dual-face1" class="px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white transition">
+                        🎯 1 Tablero Central
+                    </button>
+                    <button onclick="setDualLayout('pdi')" id="btn-dual-pdi" class="px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white transition">
+                        🖥️ Lado a Lado (PDI)
+                    </button>
+                </div>
+
                 <div class="flex items-center gap-2">
                     <span id="dual-pace-badge" class="text-xs bg-slate-800 border border-cyan-500/30 px-3 py-1.5 rounded-xl text-cyan-300 font-bold">♾️ Libre</span>
-                    <button onclick="undoLastMoveDual()" class="text-xs sm:text-sm bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/50 px-3.5 py-2 rounded-xl font-bold transition">
+                    <button onclick="undoLastMoveDual()" class="text-xs sm:text-sm bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-400/50 px-3 py-1.5 rounded-xl font-bold transition">
                         ↩ Deshacer
                     </button>
-                    <button onclick="confirmExitDualGame()" class="text-xs sm:text-sm bg-pink-600/30 hover:bg-pink-600/50 text-pink-200 border border-pink-500/50 px-3.5 py-2 rounded-xl font-bold transition">
+                    <button onclick="confirmExitDualGame()" class="text-xs sm:text-sm bg-pink-600/30 hover:bg-pink-600/50 text-pink-200 border border-pink-500/50 px-3 py-1.5 rounded-xl font-bold transition">
                         Salir
                     </button>
                 </div>
@@ -862,7 +897,8 @@
                 <div id="dual-countdown-bar" class="bg-gradient-to-r from-emerald-400 via-amber-400 to-pink-500 h-full transition-all duration-300" style="width: 100%"></div>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-6 items-center">
+            <!-- CONTENEDOR PARA 2 TABLEROS (FRENTE A FRENTE O LADO A LADO) -->
+            <div id="dual-boards-container" class="face-to-face-grid">
                 <div id="zone-p1" class="glass-panel rounded-3xl p-4 sm:p-5 border-2 border-emerald-400 transition-all">
                     <div class="flex items-center justify-between mb-3 bg-emerald-950/60 border border-emerald-500/40 rounded-2xl px-4 py-2.5">
                         <div class="flex items-center gap-2.5">
@@ -877,7 +913,7 @@
                     <div id="board-p1" class="chess-board-dual board-p1-active"></div>
                 </div>
 
-                <div id="zone-p2" class="glass-panel rounded-3xl p-4 sm:p-5 border border-slate-700 transition-all">
+                <div id="zone-p2" class="glass-panel rounded-3xl p-4 sm:p-5 border border-slate-700 transition-all face-to-face-p2">
                     <div class="flex items-center justify-between mb-3 bg-cyan-950/60 border border-cyan-500/40 rounded-2xl px-4 py-2.5">
                         <div class="flex items-center gap-2.5">
                             <span id="dual-led-b" class="w-3.5 h-3.5 rounded-full bg-slate-600"></span>
@@ -889,6 +925,30 @@
                         <span id="dual-clock-b" class="font-cyber font-black text-xl sm:text-2xl text-white">00:00</span>
                     </div>
                     <div id="board-p2" class="chess-board-dual board-p2-inactive"></div>
+                </div>
+            </div>
+
+            <!-- CONTENEDOR ALTERNATIVO: 1 SOLO TABLERO CENTRAL COMPARTIDO FRENTE A FRENTE -->
+            <div id="single-dual-container" class="hidden max-w-lg mx-auto space-y-3">
+                <!-- Barra Jugador 2 (Negras - Rotada 180° hacia el jugador de enfrente) -->
+                <div id="single-bar-b" class="glass-panel rounded-2xl px-4 py-2.5 flex items-center justify-between border border-slate-700 face-to-face-p2">
+                    <div class="flex items-center gap-2.5">
+                        <span id="single-led-b" class="w-3 h-3 rounded-full bg-slate-600"></span>
+                        <span id="single-title-b" class="font-cyber font-black text-sm sm:text-base text-cyan-300">⚫ JUGADOR 2 (NEGRAS)</span>
+                    </div>
+                    <span id="single-clock-b" class="font-cyber font-black text-lg text-white">00:00</span>
+                </div>
+
+                <!-- Tablero Central Único -->
+                <div id="board-single-dual" class="chess-board single-board-face-to-face"></div>
+
+                <!-- Barra Jugador 1 (Blancas - Orientada hacia el jugador de este lado) -->
+                <div id="single-bar-w" class="glass-panel rounded-2xl px-4 py-2.5 flex items-center justify-between border-2 border-emerald-400">
+                    <div class="flex items-center gap-2.5">
+                        <span id="single-led-w" class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span id="single-title-w" class="font-cyber font-black text-sm sm:text-base text-emerald-300">⚪ JUGADOR 1 (BLANCAS)</span>
+                    </div>
+                    <span id="single-clock-w" class="font-cyber font-black text-lg text-white">00:00</span>
                 </div>
             </div>
         </section>
@@ -1997,6 +2057,10 @@
                 const bText = turnTimeLimit > 0 ? (activeTurn === 'b' ? formatTime(turnRemaining) : formatTime(turnTimeLimit)) : formatTime(blackTotalSeconds);
                 document.getElementById('dual-clock-w').textContent = wText;
                 document.getElementById('dual-clock-b').textContent = bText;
+                const sW = document.getElementById('single-clock-w');
+                const sB = document.getElementById('single-clock-b');
+                if (sW) sW.textContent = wText;
+                if (sB) sB.textContent = bText;
                 if (turnTimeLimit > 0) {
                     const pct = Math.max(0, (turnRemaining / turnTimeLimit) * 100);
                     document.getElementById('dual-countdown-bar').style.width = pct + '%';
@@ -2060,8 +2124,39 @@
         }
 
         // =========================================================================
-        // 9. MODO DOBLE TABLERO TÁCTIL PARA PDI CON NOMBRES PERSONALIZADOS
+        // 9. MODO DUELO 2 JUGADORES (FRENTE A FRENTE EN TABLET O LADO A LADO EN PDI)
         // =========================================================================
+        let dualLayoutMode = 'face2'; // 'face2' = 2 tableros frente a frente (rotado 180°), 'face1' = 1 tablero central, 'pdi' = 2 tableros lado a lado
+
+        function setDualLayout(mode) {
+            dualLayoutMode = mode;
+            ['face2', 'face1', 'pdi'].forEach(m => {
+                const btn = document.getElementById('btn-dual-' + m);
+                if (btn) {
+                    btn.className = m === mode
+                        ? 'px-2.5 py-1.5 rounded-lg bg-emerald-400 text-slate-950 transition'
+                        : 'px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white transition';
+                }
+            });
+
+            const dualContainer = document.getElementById('dual-boards-container');
+            const singleContainer = document.getElementById('single-dual-container');
+
+            if (mode === 'face1') {
+                dualContainer.classList.add('hidden');
+                singleContainer.classList.remove('hidden');
+            } else {
+                singleContainer.classList.add('hidden');
+                dualContainer.classList.remove('hidden');
+                if (mode === 'face2') {
+                    dualContainer.className = 'face-to-face-grid';
+                } else {
+                    dualContainer.className = 'grid md:grid-cols-2 gap-6 items-center';
+                }
+            }
+            renderDualBoards();
+        }
+
         function startLocalTwoPlayers(p1Name = 'JUGADOR 1', p2Name = 'JUGADOR 2') {
             gameMode = 'local2p';
             dualPlayer1Name = p1Name.toUpperCase();
@@ -2073,9 +2168,11 @@
 
             document.getElementById('dual-title-w').textContent = `⚪ ${dualPlayer1Name} (BLANCAS)`;
             document.getElementById('dual-title-b').textContent = `⚫ ${dualPlayer2Name} (NEGRAS)`;
+            document.getElementById('single-title-w').textContent = `⚪ ${dualPlayer1Name} (BLANCAS)`;
+            document.getElementById('single-title-b').textContent = `⚫ ${dualPlayer2Name} (NEGRAS)`;
             document.getElementById('dual-pace-badge').textContent = turnTimeLimit > 0 ? `⏱️ ${turnTimeLimit}s / jugada` : '♾️ Libre';
             showScreen('dual-game');
-            renderDualBoards();
+            setDualLayout(dualLayoutMode);
             startGameClock();
         }
 
@@ -2086,20 +2183,27 @@
             const board1 = document.getElementById('board-p1');
             const board2 = document.getElementById('board-p2');
             const statusMsg = document.getElementById('dual-status-msg');
+            const flipClass = dualLayoutMode === 'face2' ? ' face-to-face-p2' : '';
 
             if (turn === 'w') {
                 zone1.className = 'glass-panel rounded-3xl p-4 sm:p-5 border-2 border-emerald-400 shadow-[0_0_25px_rgba(0,255,157,0.2)] transition-all';
-                zone2.className = 'glass-panel rounded-3xl p-4 sm:p-5 border border-slate-700/70 transition-all';
+                zone2.className = 'glass-panel rounded-3xl p-4 sm:p-5 border border-slate-700/70 transition-all' + flipClass;
                 board1.className = 'chess-board-dual board-p1-active';
                 board2.className = 'chess-board-dual board-p2-inactive';
                 document.getElementById('dual-led-w').className = 'w-3.5 h-3.5 rounded-full bg-emerald-400 animate-ping';
                 document.getElementById('dual-led-b').className = 'w-3.5 h-3.5 rounded-full bg-slate-600';
                 document.getElementById('dual-sub-w').textContent = '¡TU TURNO! Toca tus piezas blancas';
                 document.getElementById('dual-sub-b').textContent = `Esperando a ${dualPlayer1Name}...`;
-                statusMsg.textContent = `Turno de ${dualPlayer1Name} (Blancas) — Tablero Izquierdo`;
+                statusMsg.textContent = `Turno de ${dualPlayer1Name} (Blancas)`;
                 statusMsg.className = 'text-xs sm:text-sm text-emerald-300 font-bold';
+
+                // Estilos barras modo 1 tablero
+                document.getElementById('single-bar-w').className = 'glass-panel rounded-2xl px-4 py-2.5 flex items-center justify-between border-2 border-emerald-400 shadow-[0_0_15px_rgba(0,255,157,0.25)]';
+                document.getElementById('single-bar-b').className = 'glass-panel rounded-2xl px-4 py-2.5 flex items-center justify-between border border-slate-700 opacity-65 face-to-face-p2';
+                document.getElementById('single-led-w').className = 'w-3 h-3 rounded-full bg-emerald-400 animate-ping';
+                document.getElementById('single-led-b').className = 'w-3 h-3 rounded-full bg-slate-600';
             } else {
-                zone2.className = 'glass-panel rounded-3xl p-4 sm:p-5 border-2 border-cyan-400 shadow-[0_0_25px_rgba(0,240,255,0.2)] transition-all';
+                zone2.className = 'glass-panel rounded-3xl p-4 sm:p-5 border-2 border-cyan-400 shadow-[0_0_25px_rgba(0,240,255,0.2)] transition-all' + flipClass;
                 zone1.className = 'glass-panel rounded-3xl p-4 sm:p-5 border border-slate-700/70 transition-all';
                 board2.className = 'chess-board-dual board-p2-active';
                 board1.className = 'chess-board-dual board-p1-inactive';
@@ -2107,12 +2211,66 @@
                 document.getElementById('dual-led-w').className = 'w-3.5 h-3.5 rounded-full bg-slate-600';
                 document.getElementById('dual-sub-b').textContent = '¡TU TURNO! Toca tus piezas negras';
                 document.getElementById('dual-sub-w').textContent = `Esperando a ${dualPlayer2Name}...`;
-                statusMsg.textContent = `Turno de ${dualPlayer2Name} (Negras) — Tablero Derecho`;
+                statusMsg.textContent = `Turno de ${dualPlayer2Name} (Negras)`;
                 statusMsg.className = 'text-xs sm:text-sm text-cyan-300 font-bold';
+
+                // Estilos barras modo 1 tablero
+                document.getElementById('single-bar-b').className = 'glass-panel rounded-2xl px-4 py-2.5 flex items-center justify-between border-2 border-cyan-400 shadow-[0_0_15px_rgba(0,240,255,0.25)] face-to-face-p2';
+                document.getElementById('single-bar-w').className = 'glass-panel rounded-2xl px-4 py-2.5 flex items-center justify-between border border-slate-700 opacity-65';
+                document.getElementById('single-led-b').className = 'w-3 h-3 rounded-full bg-cyan-400 animate-ping';
+                document.getElementById('single-led-w').className = 'w-3 h-3 rounded-full bg-slate-600';
             }
 
-            drawSingleBoardInstance('board-p1', 'w');
-            drawSingleBoardInstance('board-p2', 'b');
+            if (dualLayoutMode === 'face1') {
+                drawSharedSingleBoard();
+            } else {
+                drawSingleBoardInstance('board-p1', 'w');
+                drawSingleBoardInstance('board-p2', 'b');
+            }
+        }
+
+        function drawSharedSingleBoard() {
+            const boardEl = document.getElementById('board-single-dual');
+            boardEl.innerHTML = '';
+            const boardState = game.board();
+            const history = game.history({ verbose: true });
+            const lastMove = history.length > 0 ? history[history.length - 1] : null;
+            const inCheck = game.in_check();
+            const turn = game.turn();
+
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const sqName = String.fromCharCode(97 + c) + (8 - r);
+                    const isLight = (r + c) % 2 === 0;
+                    const piece = boardState[r][c];
+
+                    const sqDiv = document.createElement('div');
+                    sqDiv.className = `square ${isLight ? 'light' : 'dark'}`;
+                    if (selectedSquare === sqName) sqDiv.classList.add('selected');
+                    if (lastMove && (lastMove.from === sqName || lastMove.to === sqName)) sqDiv.classList.add('last-move');
+                    if (inCheck && piece && piece.type === 'k' && piece.color === turn) sqDiv.classList.add('in-check');
+
+                    if (piece) {
+                        const key = piece.color + piece.type.toUpperCase();
+                        let svgHtml = PIECE_SVGS[key];
+                        // Girar 180° las piezas negras para que miren hacia el Jugador 2 sentado enfrente
+                        if (piece.color === 'b') {
+                            svgHtml = svgHtml.replace('class="piece"', 'class="piece piece-black-flipped"');
+                        }
+                        sqDiv.innerHTML += svgHtml;
+                    }
+
+                    const legalTarget = legalMoves.find(m => m.to === sqName);
+                    if (legalTarget) {
+                        const marker = document.createElement('div');
+                        marker.className = legalTarget.captured ? 'legal-capture' : 'legal-dot';
+                        sqDiv.appendChild(marker);
+                    }
+
+                    sqDiv.onclick = () => onDualSquareClick(sqName, turn);
+                    boardEl.appendChild(sqDiv);
+                }
+            }
         }
 
         function drawSingleBoardInstance(elementId, orientation) {

@@ -134,57 +134,7 @@
             overflow: hidden;
             margin: 0 auto;
             touch-action: manipulation;
-            transition: all 0.3s ease;
-        }
-
-        /* Rotación 180 grados para jugar frente a frente en tablet sobre la mesa */
-        .face-to-face-p2 {
-            transform: rotate(180deg);
-        }
-        .single-board-face-to-face .piece-black-flipped {
-            transform: rotate(180deg);
-        }
-        .single-board-face-to-face .square:hover .piece-black-flipped {
-            transform: rotate(180deg) scale(1.08);
-        }
-        /* Modo Pantalla Grande / PDI: deja SOLO el tablero o los tableros en grande y oculta el resto de barras */
-        body.clean-board-mode header,
-        body.clean-board-mode footer,
-        body.clean-board-mode #game-side-panel,
-        body.clean-board-mode #dual-top-controls,
-        body.clean-board-mode #opponent-bar,
-        body.clean-board-mode #player-bar,
-        body.clean-board-mode #chess-clock-container {
-            display: none !important;
-        }
-        body.clean-board-mode main {
-            max-width: 100vw !important;
-            min-height: 100vh !important;
-            padding: 0.75rem !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-        }
-        body.clean-board-mode #game-grid {
-            display: flex !important;
-            justify-content: center !important;
-            width: 100% !important;
-        }
-        body.clean-board-mode .board-wrapper,
-        body.clean-board-mode .chess-board {
-            max-width: min(88vh, 92vw) !important;
-            width: min(88vh, 92vw) !important;
-        }
-        body.clean-board-mode #single-dual-container {
-            max-width: min(82vh, 92vw) !important;
-            width: min(82vh, 92vw) !important;
-        }
-        body.clean-board-mode #dual-boards-container {
-            width: 100% !important;
-            max-width: 96vw !important;
-        }
-        body.clean-board-mode .chess-board-dual {
-            max-width: min(74vh, 44vw) !important;
+            transition: all 0.25s ease;
         }
 
         .board-p1-active {
@@ -311,10 +261,26 @@
             body.view-auto .board-wrapper { max-width: 94vw; }
             body.view-auto #opponent-bar, body.view-auto #player-bar, body.view-auto #chess-clock-container { max-width: 94vw; }
         }
+        .face-to-face-p2 { transform: rotate(180deg); }
+        .single-board-face-to-face .piece-black-flipped { transform: rotate(180deg); }
+        .single-board-face-to-face .square:hover .piece-black-flipped { transform: rotate(180deg) scale(1.08); }
+        body.clean-board-mode header,
+        body.clean-board-mode footer,
+        body.clean-board-mode #game-side-panel,
+        body.clean-board-mode #dual-top-controls,
+        body.clean-board-mode #opponent-bar,
+        body.clean-board-mode #player-bar,
+        body.clean-board-mode #chess-clock-container { display: none !important; }
+        body.clean-board-mode main { max-width: 100vw !important; min-height: 100vh !important; padding: 0.75rem !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+        body.clean-board-mode #game-grid { display: flex !important; justify-content: center !important; width: 100% !important; }
+        body.clean-board-mode .board-wrapper,
+        body.clean-board-mode .chess-board { max-width: min(88vh, 92vw) !important; width: min(88vh, 92vw) !important; }
+        body.clean-board-mode #single-dual-container { max-width: min(82vh, 92vw) !important; width: min(82vh, 92vw) !important; }
+        body.clean-board-mode #dual-boards-container { width: 100% !important; max-width: 96vw !important; }
+        body.clean-board-mode .chess-board-dual { max-width: min(74vh, 44vw) !important; }
     </style>
 </head>
 <body class="flex flex-col justify-between view-auto">
-    <!-- Botón flotante discreto para salir del modo solo tablero -->
     <button id="btn-exit-clean-board" onclick="exitCleanBoardMode()" class="hidden fixed top-3 right-3 z-50 bg-slate-900/90 hover:bg-pink-600 text-cyan-300 hover:text-white border border-cyan-400/50 px-3.5 py-2 rounded-full text-xs font-cyber font-bold shadow-lg backdrop-blur-md cursor-pointer">
         ✕ Salir pantalla grande
     </button>
@@ -419,10 +385,10 @@
     <!-- CONTENEDOR PRINCIPAL -->
     <main class="max-w-7xl mx-auto w-full px-4 py-6 flex-grow flex flex-col justify-center">
 
-        <!-- PANTALLA 1: TODAS LAS OPCIONES DESDE EL PRINCIPIO + SALÓN DE LA FAMA PERMANENTE -->
-        <section id="screen-login" class="max-w-5xl mx-auto w-full space-y-6">
+        <!-- PANTALLA 1: ACCESO DUAL DESDE EL PRINCIPIO -->
+        <section id="screen-login" class="max-w-4xl mx-auto w-full space-y-5">
             <div class="text-center">
-                <div class="w-24 h-24 mx-auto mb-2 relative">
+                <div class="w-28 h-28 mx-auto mb-2 relative">
                     <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-cyan-400 via-emerald-400 to-pink-500 animate-spin opacity-60 blur-sm" style="animation-duration: 9s;"></div>
                     <svg viewBox="0 0 160 160" class="w-full h-full relative z-10 drop-shadow-[0_0_15px_rgba(0,240,255,0.5)]">
                         <circle cx="80" cy="80" r="76" fill="#0a1220" stroke="#00f0ff" stroke-width="3"/>
@@ -452,86 +418,47 @@
                     </svg>
                 </div>
                 <h2 class="font-cyber text-2xl sm:text-3xl font-black text-white neon-text-cyan tracking-wide">ARENA DE AJEDREZ</h2>
-                <p class="text-cyan-200/85 text-sm mt-1">Elige modo de juego o consulta el Salón de la Fama del colegio</p>
+                <p class="text-cyan-200/85 text-sm mt-1">Elige cómo quieres entrar hoy al club del colegio</p>
             </div>
 
             <div class="grid md:grid-cols-2 gap-6">
-                <!-- OPCIÓN 1: PERFIL ESCOLAR CON PIN DE 4 CIFRAS (PARA GUARDAR LOGROS Y PUNTOS SIEMPRE) -->
+                <!-- OPCIÓN 1: SALA ONLINE Y MÁQUINA (DIRECTA Y SIN BLOQUEOS) -->
                 <div class="glass-panel rounded-3xl p-6 sm:p-7 relative overflow-hidden flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-3">
-                            <span class="bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Perfil Escolar • 1 Jugador</span>
-                            <span class="text-2xl">🔐🏅</span>
+                            <span class="bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">1 Jugador</span>
+                            <span class="text-2xl">🌐🤖</span>
                         </div>
-                        <h3 class="font-cyber text-lg sm:text-xl font-black text-white mb-1">Mi Cuenta del Club</h3>
-                        <p class="text-xs text-slate-300 mb-3">Usa siempre el mismo usuario y PIN para conservar tus medallas y puntos en cualquier dispositivo.</p>
+                        <h3 class="font-cyber text-lg sm:text-xl font-black text-white mb-1">Online desde Casa o Máquina</h3>
+                        <p class="text-xs text-slate-300 mb-4">Entra al vestíbulo para ver quién está en espera online, retar compañeros o jugar contra <strong>La Profe PerdIA</strong>.</p>
 
-                        <!-- Selector pestaña: Entrar con mi usuario vs Crear usuario nuevo -->
-                        <div class="grid grid-cols-2 gap-1.5 bg-slate-950/90 p-1 rounded-xl border border-cyan-500/30 text-xs font-bold mb-3.5">
-                            <button type="button" onclick="setAuthTab('login')" id="auth-tab-login" class="py-1.5 px-2 rounded-lg bg-cyan-500 text-slate-950 transition cursor-pointer">
-                                🔑 Ya tengo perfil
-                            </button>
-                            <button type="button" onclick="setAuthTab('register')" id="auth-tab-register" class="py-1.5 px-2 rounded-lg text-slate-300 hover:text-white transition cursor-pointer">
-                                ✨ Crear perfil nuevo
-                            </button>
-                        </div>
-
-                        <!-- FORMULARIO A: ENTRAR CON PERFIL EXISTENTE -->
-                        <form id="form-existing-login" onsubmit="handleExistingUserLogin(event)" class="space-y-3">
+                        <form onsubmit="handleLogin(event)" class="space-y-3.5">
                             <div>
-                                <label class="block text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-1">Selecciona tu Usuario</label>
-                                <select id="existing-user-select" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-cyan-500/40 text-white focus:border-cyan-400 focus:outline-none text-sm font-semibold">
-                                    <option value="">Cargando usuarios del colegio...</option>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-cyan-300 mb-1">Tu Nombre o Apodo</label>
+                                <input type="text" id="input-name" maxlength="18" placeholder="Ej. Sofía M."
+                                    class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-cyan-500/40 text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none text-base font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-cyan-300 mb-1">Tu Curso</label>
+                                <select id="input-grade" class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-cyan-500/40 text-white focus:border-cyan-400 focus:outline-none text-base font-semibold">
+                                    <option value="1º Primaria">1º Primaria</option>
+                                    <option value="2º Primaria">2º Primaria</option>
+                                    <option value="3º Primaria" selected>3º Primaria</option>
+                                    <option value="4º Primaria">4º Primaria</option>
+                                    <option value="5º Primaria">5º Primaria</option>
+                                    <option value="6º Primaria">6º Primaria</option>
+                                    <option value="Profe">Profe / Invitado</option>
                                 </select>
                             </div>
-                            <div>
-                                <label class="block text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-1">Tu PIN Secreto (4 números)</label>
-                                <input type="password" id="login-pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="••••"
-                                    class="w-full px-4 py-2 rounded-xl bg-slate-900/90 border border-cyan-500/40 text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none text-center tracking-[0.6em] text-lg font-cyber font-bold">
-                            </div>
-                            <div id="login-error-msg" class="hidden text-xs text-pink-300 bg-pink-950/70 border border-pink-500/40 rounded-lg px-3 py-1.5 text-center font-bold"></div>
                             <button type="submit"
-                                class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-cyber font-black py-3 rounded-xl text-sm sm:text-base shadow-[0_0_20px_rgba(0,240,255,0.35)] transition active:scale-95 cursor-pointer tracking-wider">
-                                ENTRAR CON MI PERFIL ⚡
-                            </button>
-                        </form>
-
-                        <!-- FORMULARIO B: CREAR PERFIL NUEVO -->
-                        <form id="form-new-register" onsubmit="handleRegisterNewUser(event)" class="hidden space-y-2.5">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                <div>
-                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-1">Tu Nombre</label>
-                                    <input type="text" id="reg-name" required maxlength="18" placeholder="Ej. Sofía M."
-                                        class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-cyan-500/40 text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none text-sm font-semibold">
-                                </div>
-                                <div>
-                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-1">Tu Curso</label>
-                                    <select id="reg-grade" class="w-full px-3 py-2 rounded-xl bg-slate-900/90 border border-cyan-500/40 text-white focus:border-cyan-400 focus:outline-none text-sm font-semibold">
-                                        <option value="1º Primaria">1º Primaria</option>
-                                        <option value="2º Primaria">2º Primaria</option>
-                                        <option value="3º Primaria" selected>3º Primaria</option>
-                                        <option value="4º Primaria">4º Primaria</option>
-                                        <option value="5º Primaria">5º Primaria</option>
-                                        <option value="6º Primaria">6º Primaria</option>
-                                        <option value="Profe">Profe / Invitado</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1">Elige un PIN de 4 números (¡Recuérdalo!)</label>
-                                <input type="text" id="reg-pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="Ej. 1234"
-                                    class="w-full px-4 py-2 rounded-xl bg-slate-900/90 border border-amber-400/50 text-white placeholder-slate-500 focus:border-amber-300 focus:outline-none text-center tracking-[0.5em] text-lg font-cyber font-bold">
-                            </div>
-                            <div id="reg-error-msg" class="hidden text-xs text-pink-300 bg-pink-950/70 border border-pink-500/40 rounded-lg px-3 py-1.5 text-center font-bold"></div>
-                            <button type="submit"
-                                class="w-full bg-gradient-to-r from-amber-400 to-cyan-400 hover:from-amber-300 hover:to-cyan-300 text-slate-950 font-cyber font-black py-3 rounded-xl text-sm sm:text-base shadow-[0_0_20px_rgba(251,191,36,0.35)] transition active:scale-95 cursor-pointer tracking-wider">
-                                CREAR MI PERFIL Y ENTRAR ✨
+                                class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-cyber font-black py-3.5 rounded-xl text-sm sm:text-base shadow-[0_0_20px_rgba(0,240,255,0.35)] transition transform hover:scale-[1.02] cursor-pointer tracking-wider mt-2">
+                                ENTRAR AL VESTÍBULO ⚡
                             </button>
                         </form>
                     </div>
                 </div>
 
-                <!-- OPCIÓN 2: 2 JUGADORES EN LA MISMA PANTALLA (CON ELECCIÓN DESDE EL PRINCIPIO) -->
+                <!-- OPCIÓN 2: DUELO 2 JUGADORES (1 TABLERO FRENTE A FRENTE O 2 TABLEROS PDI) -->
                 <div class="glass-panel rounded-3xl p-6 sm:p-7 border-2 border-emerald-400/50 bg-gradient-to-b from-slate-900/90 to-emerald-950/30 relative overflow-hidden flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-3">
@@ -539,11 +466,10 @@
                             <span class="text-2xl">🖥️👥</span>
                         </div>
                         <h3 class="font-cyber text-lg sm:text-xl font-black text-emerald-300 mb-1">Duelo 2 Jugadores</h3>
-                        <p class="text-xs text-slate-300 mb-3">Elige el tipo de tablero y escribid vuestros nombres:</p>
+                        <p class="text-xs text-slate-300 mb-3">Elige 1 tablero frente a frente o 2 tableros y escribid vuestros nombres:</p>
 
                         <form onsubmit="handleDirectDualLogin(event)" class="space-y-3">
-                            <!-- Selector directo desde el principio: 1 Tablero Frente a Frente vs 2 Tableros PDI -->
-                            <div class="grid grid-cols-2 gap-2 bg-slate-950/90 p-1.5 rounded-xl border border-emerald-500/30 text-xs font-bold">
+                            <div class="grid grid-cols-2 gap-2 bg-slate-950/90 p-1 rounded-xl border border-emerald-500/30 text-xs font-bold">
                                 <button type="button" onclick="selectInitialDualChoice('face1')" id="init-choice-face1" class="py-2 px-2 rounded-lg bg-emerald-400 text-slate-950 transition text-center cursor-pointer">
                                     🎯 1 Tablero (Mesa)
                                 </button>
@@ -551,22 +477,20 @@
                                     🖥️ 2 Tableros (PDI)
                                 </button>
                             </div>
-
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                 <div>
-                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-emerald-300 mb-1">⚪ Jugador 1 (Blancas)</label>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1">⚪ Jugador 1 (Blancas)</label>
                                     <input type="text" id="direct-p1-name" maxlength="18" placeholder="Ej. Hugo"
                                         class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-emerald-500/40 text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none text-sm font-semibold">
                                 </div>
                                 <div>
-                                    <label class="block text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-1">⚫ Jugador 2 (Negras)</label>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-cyan-300 mb-1">⚫ Jugador 2 (Negras)</label>
                                     <input type="text" id="direct-p2-name" maxlength="18" placeholder="Ej. Valeria"
                                         class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-cyan-500/40 text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none text-sm font-semibold">
                                 </div>
                             </div>
-
                             <button type="submit"
-                                class="w-full bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-cyber font-black py-3.5 rounded-xl text-sm sm:text-base shadow-[0_0_20px_rgba(0,255,157,0.4)] transition active:scale-95 cursor-pointer tracking-wider mt-1">
+                                class="w-full bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-cyber font-black py-3.5 rounded-xl text-sm sm:text-base shadow-[0_0_20px_rgba(0,255,157,0.4)] transition transform hover:scale-[1.02] cursor-pointer tracking-wider mt-1">
                                 🎮 ¡JUGAR!
                             </button>
                         </form>
@@ -574,8 +498,7 @@
                 </div>
             </div>
 
-            <!-- Accesos directos grandes -->
-            <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-4 text-sm sm:text-base">
+            <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-5 text-sm sm:text-base pt-1">
                 <button onclick="openTutorialModal()" class="bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 px-4 py-2 rounded-2xl font-bold transition shadow-sm cursor-pointer">
                     🎓 Academia: Aprende a jugar
                 </button>
@@ -587,7 +510,77 @@
                 </button>
             </div>
 
-            <!-- SALÓN DE LA FAMA VISIBLE DESDE EL INICIO (PERMANENTE EN NUBE Y LOCAL) -->
+            <!-- APARTADO NUEVO INDEPENDIENTE: CREAR USUARIO O ENTRAR CON PERFIL + PIN PARA GUARDAR LOGROS Y PUNTOS -->
+            <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-amber-400/40">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-2.5 border-b border-slate-700/80">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl">🔐</span>
+                        <div>
+                            <h3 class="font-cyber text-base sm:text-lg font-black text-amber-300">PERFIL ESCOLAR CON PIN (GUARDAR LOGROS Y PUNTOS)</h3>
+                            <p class="text-xs text-slate-300">Crea un usuario nuevo o entra con tu usuario y PIN de 4 números para conservar siempre tus medallas y puntos.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-1.5 bg-slate-950/90 p-1 rounded-xl border border-cyan-500/30 text-xs font-bold shrink-0">
+                        <button type="button" onclick="setAuthTab('login')" id="auth-tab-login" class="py-1.5 px-3 rounded-lg bg-cyan-500 text-slate-950 transition cursor-pointer">
+                            🔑 Ya tengo perfil
+                        </button>
+                        <button type="button" onclick="setAuthTab('register')" id="auth-tab-register" class="py-1.5 px-3 rounded-lg text-slate-300 hover:text-white transition cursor-pointer">
+                            ✨ Crear usuario nuevo
+                        </button>
+                    </div>
+                </div>
+
+                <form id="form-existing-login" onsubmit="handleExistingUserLogin(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-1">Selecciona tu Usuario</label>
+                        <select id="existing-user-select" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-cyan-500/40 text-white focus:border-cyan-400 focus:outline-none text-sm font-semibold">
+                            <option value="">Cargando usuarios del colegio...</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-1">PIN Secreto (4 números)</label>
+                        <input type="password" id="login-pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="••••"
+                            class="w-full px-4 py-2 rounded-xl bg-slate-900/90 border border-cyan-500/40 text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none text-center tracking-[0.6em] text-base font-cyber font-bold">
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-cyber font-black py-2.5 px-4 rounded-xl text-xs sm:text-sm shadow-[0_0_15px_rgba(0,240,255,0.3)] transition active:scale-95 cursor-pointer tracking-wider">
+                        ENTRAR CON PERFIL ⚡
+                    </button>
+                    <div id="login-error-msg" class="hidden sm:col-span-3 text-xs text-pink-300 bg-pink-950/70 border border-pink-500/40 rounded-lg px-3 py-1.5 text-center font-bold"></div>
+                </form>
+
+                <form id="form-new-register" onsubmit="handleRegisterNewUser(event)" class="hidden grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-1">Tu Nombre</label>
+                        <input type="text" id="reg-name" required maxlength="18" placeholder="Ej. Sofía M."
+                            class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-cyan-500/40 text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none text-sm font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-1">Tu Curso</label>
+                        <select id="reg-grade" class="w-full px-3 py-2 rounded-xl bg-slate-900/90 border border-cyan-500/40 text-white focus:border-cyan-400 focus:outline-none text-sm font-semibold">
+                            <option value="1º Primaria">1º Primaria</option>
+                            <option value="2º Primaria">2º Primaria</option>
+                            <option value="3º Primaria" selected>3º Primaria</option>
+                            <option value="4º Primaria">4º Primaria</option>
+                            <option value="5º Primaria">5º Primaria</option>
+                            <option value="6º Primaria">6º Primaria</option>
+                            <option value="Profe">Profe / Invitado</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1">PIN de 4 números</label>
+                        <input type="text" id="reg-pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="Ej. 1234"
+                            class="w-full px-4 py-2 rounded-xl bg-slate-900/90 border border-amber-400/50 text-white placeholder-slate-500 focus:border-amber-300 focus:outline-none text-center tracking-[0.5em] text-base font-cyber font-bold">
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-gradient-to-r from-amber-400 to-cyan-400 hover:from-amber-300 hover:to-cyan-300 text-slate-950 font-cyber font-black py-2.5 px-4 rounded-xl text-xs sm:text-sm shadow-[0_0_15px_rgba(251,191,36,0.3)] transition active:scale-95 cursor-pointer tracking-wider">
+                        CREAR USUARIO ✨
+                    </button>
+                    <div id="reg-error-msg" class="hidden sm:col-span-4 text-xs text-pink-300 bg-pink-950/70 border border-pink-500/40 rounded-lg px-3 py-1.5 text-center font-bold"></div>
+                </form>
+            </div>
+
+            <!-- SALÓN DE LA FAMA VISIBLE DESDE EL INICIO -->
             <div class="glass-panel rounded-3xl p-5 sm:p-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-cyan-500/20">
                     <div class="flex items-center gap-3">
@@ -987,7 +980,6 @@
 
         <!-- PANTALLA 3B: MODO DUELO 2 JUGADORES (1 TABLERO FRENTE A FRENTE O 2 TABLEROS LADO A LADO) -->
         <section id="screen-dual-game" class="hidden space-y-3">
-            <!-- Cabecera de control (se oculta automáticamente al activar Pantalla Grande / PDI) -->
             <div id="dual-top-controls" class="glass-panel rounded-2xl p-3 sm:px-4 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
                     <div class="min-w-0">
@@ -1004,8 +996,6 @@
                         </button>
                     </div>
                 </div>
-
-                <!-- Botones grandes para elegir 1 Tablero Frente a Frente vs 2 Tableros Lado a Lado -->
                 <div class="grid grid-cols-2 gap-2 bg-slate-950/80 p-1 rounded-xl border border-cyan-500/30 text-xs font-bold">
                     <button onclick="setDualLayout('face1')" id="btn-dual-face1" class="py-2 px-2 rounded-lg bg-emerald-400 text-slate-950 transition text-center cursor-pointer">
                         🎯 1 Tablero (Frente a Frente)
@@ -1020,9 +1010,7 @@
                 <div id="dual-countdown-bar" class="bg-gradient-to-r from-emerald-400 via-amber-400 to-pink-500 h-full transition-all duration-300" style="width: 100%"></div>
             </div>
 
-            <!-- OPCIÓN A: 1 SOLO TABLERO CENTRAL COMPARTIDO FRENTE A FRENTE (CON FICHAS A CADA LADO) -->
             <div id="single-dual-container" class="max-w-md mx-auto space-y-2.5">
-                <!-- Barra Jugador 2 (Negras - Girada 180° hacia el alumno sentado enfrente) -->
                 <div id="single-bar-b" class="glass-panel rounded-2xl px-4 py-2 flex items-center justify-between border border-slate-700 face-to-face-p2">
                     <div class="flex items-center gap-2">
                         <span id="single-led-b" class="w-3 h-3 rounded-full bg-slate-600"></span>
@@ -1030,11 +1018,7 @@
                     </div>
                     <span id="single-clock-b" class="font-cyber font-black text-base sm:text-lg text-white">00:00</span>
                 </div>
-
-                <!-- Único Tablero Central -->
                 <div id="board-single-dual" class="chess-board single-board-face-to-face"></div>
-
-                <!-- Barra Jugador 1 (Blancas - Orientada hacia el alumno de este lado) -->
                 <div id="single-bar-w" class="glass-panel rounded-2xl px-4 py-2 flex items-center justify-between border-2 border-emerald-400">
                     <div class="flex items-center gap-2">
                         <span id="single-led-w" class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></span>
@@ -1044,7 +1028,6 @@
                 </div>
             </div>
 
-            <!-- OPCIÓN B: 2 TABLEROS LADO A LADO (SOLO SE MUESTRA SI SE ELIGE 2 TABLEROS) -->
             <div id="dual-boards-container" class="hidden grid md:grid-cols-2 gap-6 items-center">
                 <div id="zone-p1" class="glass-panel rounded-3xl p-4 sm:p-5 border-2 border-emerald-400 transition-all">
                     <div class="flex items-center justify-between mb-3 bg-emerald-950/60 border border-emerald-500/40 rounded-2xl px-4 py-2.5">
@@ -1073,6 +1056,7 @@
                     </div>
                     <div id="board-p2" class="chess-board-dual board-p2-inactive"></div>
                 </div>
+            </div>
             </div>
         </section>
 
@@ -1302,13 +1286,6 @@
             document.documentElement.style.setProperty('--board-light', theme.light);
             document.documentElement.style.setProperty('--board-dark', theme.dark);
             document.documentElement.style.setProperty('--board-border', theme.border);
-            if (typeof currentProfileKey !== 'undefined' && currentProfileKey && registeredProfiles[currentProfileKey]) {
-                registeredProfiles[currentProfileKey].boardTheme = theme.id;
-                localStorage.setItem('muelle_tinto_profiles', JSON.stringify(registeredProfiles));
-                if (useFirebase) {
-                    db.ref('profiles/' + currentProfileKey + '/boardTheme').set(theme.id);
-                }
-            }
             renderBoardThemesGrid();
         }
 
@@ -1428,19 +1405,6 @@
         function saveUserStats() {
             localStorage.setItem('muelle_tinto_user_stats', JSON.stringify(userStats));
             updateLobbyRewardsSummary();
-            if (currentProfileKey && registeredProfiles[currentProfileKey]) {
-                registeredProfiles[currentProfileKey].gamesPlayed = userStats.gamesPlayed;
-                registeredProfiles[currentProfileKey].wins = userStats.wins;
-                registeredProfiles[currentProfileKey].unlockedRewards = [...userStats.unlockedRewards];
-                localStorage.setItem('muelle_tinto_profiles', JSON.stringify(registeredProfiles));
-                if (useFirebase) {
-                    db.ref('profiles/' + currentProfileKey).update({
-                        gamesPlayed: userStats.gamesPlayed,
-                        wins: userStats.wins,
-                        unlockedRewards: [...userStats.unlockedRewards]
-                    });
-                }
-            }
         }
 
         function updateLobbyRewardsSummary() {
@@ -1755,15 +1719,10 @@
                     else btn.className = 'px-2 py-1 rounded-lg text-slate-300 hover:text-white transition';
                 }
             });
-
-            // Si estamos dentro de una partida y pulsa PDI / Pantalla Grande, dejamos SOLO los tableros en grande
             const inGame = !document.getElementById('screen-game').classList.contains('hidden') ||
                            !document.getElementById('screen-dual-game').classList.contains('hidden');
-            if (mode === 'pdi' && inGame) {
-                enterCleanBoardMode();
-            } else {
-                exitCleanBoardMode();
-            }
+            if (mode === 'pdi' && inGame) enterCleanBoardMode();
+            else exitCleanBoardMode();
         }
 
         function enterCleanBoardMode() {
@@ -1788,14 +1747,12 @@
                            !document.getElementById('screen-dual-game').classList.contains('hidden');
             if (document.body.classList.contains('clean-board-mode') || document.fullscreenElement || document.webkitFullscreenElement) {
                 exitCleanBoardMode();
+            } else if (inGame) {
+                enterCleanBoardMode();
             } else {
-                if (inGame) {
-                    enterCleanBoardMode();
-                } else {
-                    const el = document.documentElement;
-                    if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
-                    else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-                }
+                const el = document.documentElement;
+                if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+                else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
             }
         }
 
@@ -1864,10 +1821,33 @@
         };
 
         // =========================================================================
-        // 7. SISTEMA DE PERFILES ESCOLARES PERSISTENTES (USUARIO + PIN DE 4 CIFRAS)
+        // 7. ACCESO Y NAVEGACIÓN
         // =========================================================================
         let registeredProfiles = JSON.parse(localStorage.getItem('muelle_tinto_profiles')) || {};
         let currentProfileKey = null;
+
+        function handleLogin(e) {
+            if (e && e.preventDefault) e.preventDefault();
+            const nameEl = document.getElementById('input-name');
+            const gradeEl = document.getElementById('input-grade');
+            const name = (nameEl ? nameEl.value : '').trim() || 'Jugador/a';
+            const grade = gradeEl ? gradeEl.value : '3º Primaria';
+
+            currentProfileKey = null;
+            enteredDirectlyToDual = false;
+            currentUser = `${name} (${grade})`;
+            document.getElementById('badge-name').textContent = currentUser;
+            document.getElementById('user-badge').classList.remove('hidden');
+            document.getElementById('user-badge').classList.add('flex');
+            document.getElementById('lobby-p1-name').value = name;
+
+            updateLobbyRewardsSummary();
+            showScreen('lobby');
+            try { initAudio(); startClassicalMusic(); } catch (err) {}
+            try { listenToFirebaseLobby(); } catch (err) {}
+            try { listenToFirebaseLeaderboard(); } catch (err) {}
+            renderLeaderboard();
+        }
 
         function setAuthTab(tab) {
             const isLogin = tab === 'login';
@@ -1875,13 +1855,12 @@
             document.getElementById('form-new-register').classList.toggle('hidden', isLogin);
             document.getElementById('login-error-msg').classList.add('hidden');
             document.getElementById('reg-error-msg').classList.add('hidden');
-
             document.getElementById('auth-tab-login').className = isLogin
-                ? 'py-1.5 px-2 rounded-lg bg-cyan-500 text-slate-950 transition cursor-pointer'
-                : 'py-1.5 px-2 rounded-lg text-slate-300 hover:text-white transition cursor-pointer';
+                ? 'py-1.5 px-3 rounded-lg bg-cyan-500 text-slate-950 transition cursor-pointer'
+                : 'py-1.5 px-3 rounded-lg text-slate-300 hover:text-white transition cursor-pointer';
             document.getElementById('auth-tab-register').className = !isLogin
-                ? 'py-1.5 px-2 rounded-lg bg-amber-400 text-slate-950 transition cursor-pointer'
-                : 'py-1.5 px-2 rounded-lg text-slate-300 hover:text-white transition cursor-pointer';
+                ? 'py-1.5 px-3 rounded-lg bg-amber-400 text-slate-950 transition cursor-pointer'
+                : 'py-1.5 px-3 rounded-lg text-slate-300 hover:text-white transition cursor-pointer';
         }
 
         function listenToFirebaseProfiles() {
@@ -1902,15 +1881,12 @@
             if (!sel) return;
             const prevVal = sel.value;
             const entries = Object.entries(registeredProfiles).sort((a, b) => a[1].fullName.localeCompare(b[1].fullName));
-
             if (entries.length === 0) {
-                sel.innerHTML = `<option value="">Aún no hay perfiles. Pulsa "Crear perfil nuevo"</option>`;
+                sel.innerHTML = `<option value="">Aún no hay perfiles. Pulsa "Crear usuario nuevo"</option>`;
                 return;
             }
-
             sel.innerHTML = `<option value="">-- Elige tu nombre --</option>` +
                 entries.map(([key, prof]) => `<option value="${key}">${prof.fullName}</option>`).join('');
-
             const lastUsedKey = localStorage.getItem('muelle_tinto_last_profile_key');
             if (prevVal && registeredProfiles[prevVal]) sel.value = prevVal;
             else if (lastUsedKey && registeredProfiles[lastUsedKey]) sel.value = lastUsedKey;
@@ -1918,72 +1894,51 @@
 
         function handleRegisterNewUser(e) {
             e.preventDefault();
-            initAudio();
+            try { initAudio(); } catch (err) {}
             const rawName = document.getElementById('reg-name').value.trim();
             const grade = document.getElementById('reg-grade').value;
             const pin = document.getElementById('reg-pin').value.trim();
             const errBox = document.getElementById('reg-error-msg');
-
             if (!rawName || !/^[0-9]{4}$/.test(pin)) {
                 errBox.textContent = 'Escribe tu nombre y un PIN de exactamente 4 números.';
                 errBox.classList.remove('hidden');
                 return;
             }
-
             const fullName = `${rawName} (${grade})`;
             const profileKey = fullName.toLowerCase().replace(/[^a-z0-9áéíóúñ]/g, '_');
-
             if (registeredProfiles[profileKey]) {
-                errBox.textContent = 'Ese nombre ya existe en ese curso. Entra en "Ya tengo perfil" o añade tu inicial.';
+                errBox.textContent = 'Ese usuario ya existe. Entra en "Ya tengo perfil" con tu PIN.';
                 errBox.classList.remove('hidden');
                 return;
             }
-
             const newProfile = {
-                key: profileKey,
-                rawName: rawName,
-                grade: grade,
-                fullName: fullName,
-                pin: pin,
-                gamesPlayed: 0,
-                wins: 0,
-                points: 0,
-                bestTime: 9999,
-                bestMoves: 999,
-                unlockedRewards: [],
-                boardTheme: currentBoardTheme
+                key: profileKey, rawName, grade, fullName, pin,
+                gamesPlayed: 0, wins: 0, points: 0, bestTime: 9999, bestMoves: 999,
+                unlockedRewards: [], boardTheme: currentBoardTheme
             };
-
             registeredProfiles[profileKey] = newProfile;
             localStorage.setItem('muelle_tinto_profiles', JSON.stringify(registeredProfiles));
-            if (useFirebase) {
-                db.ref('profiles/' + profileKey).set(newProfile);
-            }
-
+            if (useFirebase) db.ref('profiles/' + profileKey).set(newProfile);
             completeProfileLogin(profileKey, newProfile);
         }
 
         function handleExistingUserLogin(e) {
             e.preventDefault();
-            initAudio();
+            try { initAudio(); } catch (err) {}
             const profileKey = document.getElementById('existing-user-select').value;
             const pin = document.getElementById('login-pin').value.trim();
             const errBox = document.getElementById('login-error-msg');
-
             if (!profileKey || !registeredProfiles[profileKey]) {
-                errBox.textContent = 'Selecciona tu usuario de la lista (o crea un perfil nuevo).';
+                errBox.textContent = 'Selecciona tu usuario o crea un usuario nuevo.';
                 errBox.classList.remove('hidden');
                 return;
             }
-
             const prof = registeredProfiles[profileKey];
             if (String(prof.pin) !== String(pin)) {
-                errBox.textContent = '❌ PIN incorrecto. Inténtalo de nuevo.';
+                errBox.textContent = '❌ PIN incorrecto.';
                 errBox.classList.remove('hidden');
-                playSimpleTone(220, 0.2, 'sawtooth');
                 return;
             }
-
             errBox.classList.add('hidden');
             completeProfileLogin(profileKey, prof);
         }
@@ -1993,32 +1948,23 @@
             localStorage.setItem('muelle_tinto_last_profile_key', profileKey);
             enteredDirectlyToDual = false;
             currentUser = prof.fullName;
-
-            // Restaurar medallas, estadísticas y tema de tablero de este usuario
             userStats = {
                 gamesPlayed: prof.gamesPlayed || 0,
                 wins: prof.wins || 0,
                 unlockedRewards: Array.isArray(prof.unlockedRewards) ? [...prof.unlockedRewards] : []
             };
             saveUserStats();
-
-            if (prof.boardTheme) {
-                applyBoardTheme(prof.boardTheme);
-            }
-
+            if (prof.boardTheme) applyBoardTheme(prof.boardTheme);
             document.getElementById('badge-name').textContent = currentUser;
             document.getElementById('user-badge').classList.remove('hidden');
             document.getElementById('user-badge').classList.add('flex');
             document.getElementById('lobby-p1-name').value = prof.rawName || prof.fullName.split(' (')[0];
             document.getElementById('login-pin').value = '';
-
             updateLobbyRewardsSummary();
             showScreen('lobby');
-            startClassicalMusic();
-            listenToFirebaseLobby();
-            listenToFirebaseLeaderboard();
+            try { startClassicalMusic(); } catch (err) {}
+            try { listenToFirebaseLobby(); listenToFirebaseLeaderboard(); } catch (err) {}
             renderLeaderboard();
-            playSimpleTone(660, 0.12);
         }
 
         function handleDirectDualLogin(e) {
@@ -2290,10 +2236,8 @@
             const onHome = !document.getElementById('screen-login').classList.contains('hidden');
             const filterEl = document.getElementById(onHome ? 'home-filter-grade' : 'filter-grade') || document.getElementById('filter-grade');
             const gradeFilter = filterEl ? filterEl.value : 'ALL';
-
             let list = [...leaderboardData];
             if (gradeFilter !== 'ALL') list = list.filter(p => p.name.includes(gradeFilter));
-
             if (currentLeaderboardTab === 'points') list.sort((a, b) => b.points - a.points);
             else list.sort((a, b) => (a.bestTime || 9999) - (b.bestTime || 9999));
 
@@ -2382,10 +2326,6 @@
                 const bText = turnTimeLimit > 0 ? (activeTurn === 'b' ? formatTime(turnRemaining) : formatTime(turnTimeLimit)) : formatTime(blackTotalSeconds);
                 document.getElementById('dual-clock-w').textContent = wText;
                 document.getElementById('dual-clock-b').textContent = bText;
-                const sW = document.getElementById('single-clock-w');
-                const sB = document.getElementById('single-clock-b');
-                if (sW) sW.textContent = wText;
-                if (sB) sB.textContent = bText;
                 if (turnTimeLimit > 0) {
                     const pct = Math.max(0, (turnRemaining / turnTimeLimit) * 100);
                     document.getElementById('dual-countdown-bar').style.width = pct + '%';
@@ -2449,9 +2389,9 @@
         }
 
         // =========================================================================
-        // 9. MODO DUELO 2 JUGADORES (1 TABLERO FRENTE A FRENTE O 2 TABLEROS LADO A LADO)
+        // 9. MODO DUELO 2 JUGADORES (1 TABLERO FRENTE A FRENTE O 2 TABLEROS PDI)
         // =========================================================================
-        let dualLayoutMode = 'face1'; // 'face1' = 1 tablero central frente a frente (por defecto), 'pdi' = 2 tableros lado a lado
+        let dualLayoutMode = 'face1';
 
         function selectInitialDualChoice(mode) {
             dualLayoutMode = mode;
@@ -2475,20 +2415,18 @@
                         : 'py-2 px-2 rounded-lg text-slate-300 hover:text-white transition text-center cursor-pointer';
                 }
             });
-
             const dualContainer = document.getElementById('dual-boards-container');
             const singleContainer = document.getElementById('single-dual-container');
-
             if (mode === 'face1') {
+                dualContainer.className = 'hidden';
                 dualContainer.style.display = 'none';
-                dualContainer.classList.add('hidden');
+                singleContainer.className = 'max-w-md mx-auto space-y-2.5';
                 singleContainer.style.display = 'block';
-                singleContainer.classList.remove('hidden');
             } else {
+                singleContainer.className = 'hidden';
                 singleContainer.style.display = 'none';
-                singleContainer.classList.add('hidden');
+                dualContainer.className = 'grid grid-cols-1 md:grid-cols-2 gap-6 items-center';
                 dualContainer.style.display = 'grid';
-                dualContainer.classList.remove('hidden');
             }
             renderDualBoards();
         }
@@ -2519,11 +2457,10 @@
             const board1 = document.getElementById('board-p1');
             const board2 = document.getElementById('board-p2');
             const statusMsg = document.getElementById('dual-status-msg');
-            const flipClass = dualLayoutMode === 'face2' ? ' face-to-face-p2' : '';
 
             if (turn === 'w') {
                 zone1.className = 'glass-panel rounded-3xl p-4 sm:p-5 border-2 border-emerald-400 shadow-[0_0_25px_rgba(0,255,157,0.2)] transition-all';
-                zone2.className = 'glass-panel rounded-3xl p-4 sm:p-5 border border-slate-700/70 transition-all' + flipClass;
+                zone2.className = 'glass-panel rounded-3xl p-4 sm:p-5 border border-slate-700/70 transition-all';
                 board1.className = 'chess-board-dual board-p1-active';
                 board2.className = 'chess-board-dual board-p2-inactive';
                 document.getElementById('dual-led-w').className = 'w-3.5 h-3.5 rounded-full bg-emerald-400 animate-ping';
@@ -2532,14 +2469,12 @@
                 document.getElementById('dual-sub-b').textContent = `Esperando a ${dualPlayer1Name}...`;
                 statusMsg.textContent = `Turno de ${dualPlayer1Name} (Blancas)`;
                 statusMsg.className = 'text-xs sm:text-sm text-emerald-300 font-bold';
-
-                // Estilos barras modo 1 tablero
                 document.getElementById('single-bar-w').className = 'glass-panel rounded-2xl px-4 py-2.5 flex items-center justify-between border-2 border-emerald-400 shadow-[0_0_15px_rgba(0,255,157,0.25)]';
                 document.getElementById('single-bar-b').className = 'glass-panel rounded-2xl px-4 py-2.5 flex items-center justify-between border border-slate-700 opacity-65 face-to-face-p2';
                 document.getElementById('single-led-w').className = 'w-3 h-3 rounded-full bg-emerald-400 animate-ping';
                 document.getElementById('single-led-b').className = 'w-3 h-3 rounded-full bg-slate-600';
             } else {
-                zone2.className = 'glass-panel rounded-3xl p-4 sm:p-5 border-2 border-cyan-400 shadow-[0_0_25px_rgba(0,240,255,0.2)] transition-all' + flipClass;
+                zone2.className = 'glass-panel rounded-3xl p-4 sm:p-5 border-2 border-cyan-400 shadow-[0_0_25px_rgba(0,240,255,0.2)] transition-all';
                 zone1.className = 'glass-panel rounded-3xl p-4 sm:p-5 border border-slate-700/70 transition-all';
                 board2.className = 'chess-board-dual board-p2-active';
                 board1.className = 'chess-board-dual board-p1-inactive';
@@ -2549,8 +2484,6 @@
                 document.getElementById('dual-sub-w').textContent = `Esperando a ${dualPlayer2Name}...`;
                 statusMsg.textContent = `Turno de ${dualPlayer2Name} (Negras)`;
                 statusMsg.className = 'text-xs sm:text-sm text-cyan-300 font-bold';
-
-                // Estilos barras modo 1 tablero
                 document.getElementById('single-bar-b').className = 'glass-panel rounded-2xl px-4 py-2.5 flex items-center justify-between border-2 border-cyan-400 shadow-[0_0_15px_rgba(0,240,255,0.25)] face-to-face-p2';
                 document.getElementById('single-bar-w').className = 'glass-panel rounded-2xl px-4 py-2.5 flex items-center justify-between border border-slate-700 opacity-65';
                 document.getElementById('single-led-b').className = 'w-3 h-3 rounded-full bg-cyan-400 animate-ping';
@@ -2573,36 +2506,28 @@
             const lastMove = history.length > 0 ? history[history.length - 1] : null;
             const inCheck = game.in_check();
             const turn = game.turn();
-
             for (let r = 0; r < 8; r++) {
                 for (let c = 0; c < 8; c++) {
                     const sqName = String.fromCharCode(97 + c) + (8 - r);
                     const isLight = (r + c) % 2 === 0;
                     const piece = boardState[r][c];
-
                     const sqDiv = document.createElement('div');
                     sqDiv.className = `square ${isLight ? 'light' : 'dark'}`;
                     if (selectedSquare === sqName) sqDiv.classList.add('selected');
                     if (lastMove && (lastMove.from === sqName || lastMove.to === sqName)) sqDiv.classList.add('last-move');
                     if (inCheck && piece && piece.type === 'k' && piece.color === turn) sqDiv.classList.add('in-check');
-
                     if (piece) {
                         const key = piece.color + piece.type.toUpperCase();
                         let svgHtml = PIECE_SVGS[key];
-                        // Girar 180° las piezas negras para que miren hacia el Jugador 2 sentado enfrente
-                        if (piece.color === 'b') {
-                            svgHtml = svgHtml.replace('class="piece"', 'class="piece piece-black-flipped"');
-                        }
+                        if (piece.color === 'b') svgHtml = svgHtml.replace('class="piece"', 'class="piece piece-black-flipped"');
                         sqDiv.innerHTML += svgHtml;
                     }
-
                     const legalTarget = legalMoves.find(m => m.to === sqName);
                     if (legalTarget) {
                         const marker = document.createElement('div');
                         marker.className = legalTarget.captured ? 'legal-capture' : 'legal-dot';
                         sqDiv.appendChild(marker);
                     }
-
                     sqDiv.onclick = () => onDualSquareClick(sqName, turn);
                     boardEl.appendChild(sqDiv);
                 }
@@ -2691,50 +2616,12 @@
 
             if (game.game_over()) {
                 stopGameClock();
-                exitCleanBoardMode();
-                const isMate = game.in_checkmate();
-                const p1Won = isMate && game.turn() === 'b';
-                const p2Won = isMate && game.turn() === 'w';
-                const winnerLabel = p1Won ? dualPlayer1Name : (p2Won ? dualPlayer2Name : null);
-
-                // Guardar puntuación permanente si el ganador tiene nombre propio
-                if (winnerLabel && winnerLabel !== 'JUGADOR 1' && winnerLabel !== 'JUGADOR 2') {
-                    const formattedWinner = `${winnerLabel} (Duelo)`;
-                    let rec = leaderboardData.find(p => p.name.toUpperCase() === formattedWinner.toUpperCase());
-                    if (!rec) {
-                        rec = { name: formattedWinner, points: 0, wins: 0, bestTime: 9999, bestMoves: 999 };
-                        leaderboardData.push(rec);
-                    }
-                    const movesNum = Math.max(1, Math.ceil(moveCount / 2));
-                    rec.points += 100;
-                    rec.wins += 1;
-                    if (totalGameSeconds < rec.bestTime) {
-                        rec.bestTime = totalGameSeconds;
-                        rec.bestMoves = movesNum;
-                    }
-                    lastHighlightedUser = rec.name;
-                    saveLeaderboardLocally();
-                    if (useFirebase) {
-                        const safeKey = rec.name.replace(/[.#$\[\]]/g, '_');
-                        db.ref('leaderboard/' + safeKey).set(rec);
-                    }
-                }
-
+                const winner = game.in_checkmate() ? (game.turn() === 'b' ? `${dualPlayer1Name} (Blancas)` : `${dualPlayer2Name} (Negras)`) : 'Empate';
                 playWinFanfare();
                 setTimeout(() => {
-                    document.getElementById('result-emoji').textContent = winnerLabel ? '🏆' : '🤝';
-                    document.getElementById('result-title').textContent = winnerLabel ? `¡GANA ${winnerLabel}!` : '¡TABLAS!';
-                    document.getElementById('result-subtitle').textContent = winnerLabel ? '¡Jaque Mate en el Duelo! Puntuación guardada.' : 'Empate técnico en el tablero.';
-                    document.getElementById('res-base-pts').textContent = winnerLabel ? '+100 pts' : '+40 pts';
-                    document.getElementById('res-bonus-pts').textContent = 'Duelo Presencial';
-                    document.getElementById('res-stats').textContent = `${formatTime(totalGameSeconds)} • ${Math.max(1, Math.ceil(moveCount / 2))} jugadas`;
-                    document.getElementById('res-total-pts').textContent = winnerLabel ? '+100 PTS' : 'EMPATE';
-                    leaderboardData.sort((a, b) => b.points - a.points);
-                    const rankPos = lastHighlightedUser ? (leaderboardData.findIndex(p => p.name === lastHighlightedUser) + 1) : 1;
-                    document.getElementById('res-rank-banner').textContent = winnerLabel
-                        ? `📊 ${winnerLabel} queda guardado en el Salón de la Fama (Puesto #${rankPos})`
-                        : '📊 ¡Gran partida! Podéis jugar la revancha.';
-                    document.getElementById('result-modal').classList.remove('hidden');
+                    alert(winner === 'Empate' ? '🤝 ¡Partida en Tablas!' : `🏆 ¡JAQUE MATE! Gana ${winner}`);
+                    if (enteredDirectlyToDual || !currentUser) showScreen('login');
+                    else { showScreen('lobby'); startClassicalMusic(); }
                 }, 300);
             }
         }
@@ -3076,14 +2963,9 @@
 
         function closeResultAndGoLobby() {
             document.getElementById('result-modal').classList.add('hidden');
-            exitCleanBoardMode();
             if (roomRef) { roomRef.off(); roomRef = null; }
-            if (currentUser) {
-                showScreen('lobby');
-                startClassicalMusic();
-            } else {
-                showScreen('login');
-            }
+            showScreen('lobby');
+            startClassicalMusic();
             renderLeaderboard();
         }
 
@@ -3186,7 +3068,6 @@
             playSimpleTone(500, 0.08);
         }
 
-        // Cargar perfiles escolares y Salón de la Fama permanente desde el inicio
         listenToFirebaseProfiles();
         listenToFirebaseLeaderboard();
         renderLeaderboard();
